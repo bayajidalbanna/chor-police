@@ -173,17 +173,24 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
   <button class="go gold" id="d-btn">ভাঁজ করো ও রেখে দাও</button>
 </div>
 <div class="netpill" id="netpill" hidden></div>
+<div class="rbar" id="rbar" hidden></div>
+<div class="bubbles" id="bubbles" aria-live="polite"></div>
+<div class="tst" id="tst" role="status"></div>
 <div class="lostv" id="lostv" hidden><div><b>হোস্টের সংযোগ নেই</b><p>অপেক্ষা করো — হোস্ট ফিরে এলে খেলা চলবে।</p><button class="ghost" id="lostLeave">রুম ছেড়ে দাও</button></div></div>
 <div id="curtain" aria-hidden="true"><i></i><i></i><b></b></div>
 <main id="main">
 <section class="scr on" id="s-setup">
   <div class="modes" id="modes" hidden><button class="mode on" data-m="local"><b>এক ফোনে</b><small>ফোন হাতে হাতে ঘুরবে</small></button><button class="mode" data-m="online"><b>অনলাইন</b><small>সবাই নিজের ফোনে</small></button></div>
+  <div class="panel" id="cfgPanel"><h2>ম্যাচ সেটিং</h2>
+    <div class="cfgl">ম্যাচ কতক্ষণ চলবে</div><div class="chips" id="cfgLen"></div>
+    <div class="cfgl">পুলিশ কত সময় পাবে</div><div class="chips" id="cfgTmr"></div>
+    <p class="hint" id="cfgHint"></p></div>
   <div id="onlinePanel" hidden>
     <div class="panel"><h2>তোমার পরিচয়</h2>
       <div class="prow" id="o-me"><button class="avb" data-pic="-1" aria-label="তোমার ছবি"></button><input id="o-name" maxlength="20" placeholder="তোমার নাম লেখো" aria-label="তোমার নাম"></div>
       <p class="hint">গোল ছবিতে টোকা দিয়ে নিজের ছবি তোলো — সবাই দেখতে পাবে।</p></div>
     <div class="panel"><h2>নতুন রুম খোলো</h2><p class="hint" style="margin:0 0 10px">তুমি হোস্ট হবে। বন্ধুরা রুম কোড দিয়ে নিজের ফোন থেকে ঢুকবে।</p><button class="go gold" id="o-host">রুম খোলো</button></div>
-    <div class="panel"><h2>বন্ধুর রুমে ঢোকো</h2><input id="o-code" class="codein" placeholder="রুম কোড, যেমন E4827" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="রুম কোড"><button class="go" id="o-join" style="margin-top:10px">রুমে ঢোকো</button></div>
+    <div class="panel"><h2>বন্ধুর রুমে ঢোকো</h2><input id="o-code" class="codein" placeholder="রুম কোড, যেমন E4827" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="রুম কোড"><button class="go" id="o-join" style="margin-top:10px">রুমে ঢোকো</button><p class="invite" id="o-invite" hidden></p></div>
     <p class="oerr" id="o-err" role="alert"></p>
     <p class="hint" style="text-align:center">অনলাইনে খেলতে ইন্টারনেট লাগবে। সবাই একই রুমে ঢুকলে খেলা শুরু হবে।</p>
   </div>
@@ -221,7 +228,9 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
   <div class="panel lob">
     <div class="hint">রুম কোড</div>
     <div class="rcode" id="l-code"></div>
-    <p class="hint" id="l-tip">বন্ধুদের এই কোড দাও — তারা নিজের ফোনে "অনলাইন" থেকে "রুমে ঢোকো" চাপবে।</p>
+    <p class="hint" id="l-tip">বন্ধুদের এই কোড বা লিংক পাঠাও — তারা নিজের ফোন থেকে রুমে ঢুকবে।</p>
+    <div class="shr"><button class="gold" id="l-share">লিংক শেয়ার করো</button><button class="ghost" id="l-copy">কোড কপি</button></div>
+    <p class="hint" id="l-cfg"></p>
   </div>
   <div class="panel"><div class="meta"><h2>খেলোয়াড়</h2><span class="hint" id="l-count"></span></div><div class="lplist" id="l-list"></div></div>
   <button class="go gold" id="l-start">খেলা শুরু করো</button>
@@ -240,6 +249,50 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pass .who{color:#ff9aab}}
 .prog{display:flex;gap:6px;justify-content:center;margin-top:4px;flex-wrap:wrap}
 .prog i{width:22px;height:8px;border-radius:4px;background:var(--line);transition:background .3s,width .3s}.prog i.d{background:var(--m)}.prog i.c{background:var(--gold);width:34px}
+.cfgl{font:700 15px "Hind Siliguri",sans-serif;color:var(--mute);margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:16px}
+.chip[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.invite{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff7d6;color:#5c3d0e;font-weight:600;text-align:center}
+.shr{display:flex;gap:10px;margin:10px 0 4px}.shr>*{flex:1}
+.ctimer{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.ctbar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.ctbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2f8a5b,#e8b923);border-radius:6px;transition:width .25s linear}
+.ctimer b{font:800 22px "Baloo Da 2",sans-serif;min-width:3.2em;text-align:right;white-space:nowrap}
+.ctimer.hurry .ctbar i{background:#e63946}.ctimer.hurry b{color:#e63946;animation:pulse .5s ease-in-out infinite}
+.ctimer.over b{color:#e63946}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.vline{text-align:center;margin:-4px 0 12px;font-weight:600;color:var(--mute)}
+.file.myvote .ff{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,185,35,.45)}
+.file.myvote .ff small{color:#8a6d1d;font-weight:800}
+.vlist{display:grid;gap:8px}
+.vrow{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}
+.vrow .face{width:34px;height:34px;font-size:14px}.vrow .arw{color:var(--mute);font-weight:800}.vrow b{flex:1;font-weight:600}
+.vrow .ok{color:#2f8a5b;font:800 17px "Baloo Da 2",sans-serif}.vrow .no{color:var(--mute);font:800 17px "Baloo Da 2",sans-serif}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.awards:empty{display:none}
+.award{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(90,10,25,.6);animation:drop .6s calc(1.6s + var(--i,0)*.15s) cubic-bezier(.3,1.5,.5,1) both;--r:0deg}
+.award .aico svg{width:38px;height:38px}.award .at{font:800 17px "Baloo Da 2",sans-serif;color:var(--m)}
+:root[data-theme=dark] .award .at{color:#ffcf5a}
+.award .face{width:48px;height:48px;font-size:20px;margin:6px auto 2px}.award b{display:block;font:800 17px "Baloo Da 2",sans-serif}.award small{color:var(--mute);font-size:13px}
+.cd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 clamp(80px,26vw,140px)/1 "Baloo Da 2",sans-serif;color:#fff;text-shadow:0 6px 0 #4a0812,0 0 30px rgba(232,185,35,.8);opacity:0;z-index:3}
+.cd.show{animation:cdpop .9s ease-out forwards}.cd.go{font-size:clamp(56px,17vw,96px);color:#f6d566}
+@keyframes cdpop{0%{opacity:0;transform:scale(2.2)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.tpop{position:absolute;z-index:2;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:700 13px "Hind Siliguri",sans-serif;animation:tpop 1.6s ease-out forwards;pointer-events:none;white-space:nowrap}
+.tpop .face{width:38px;height:38px;font-size:15px;box-shadow:0 0 0 3px #e8b923!important}
+@keyframes tpop{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.1)}25%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.floor.shakeit{animation:quake .4s}
+.pk.hold .face{filter:none;opacity:.8}
+body.hasbar main{padding-bottom:96px}
+.rbar{position:fixed;left:0;right:0;bottom:0;z-index:43;display:flex;gap:8px;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(20,4,8,.55) 30%);scrollbar-width:none}
+.rbar[hidden]{display:none}.rbar::-webkit-scrollbar{display:none}
+.rbar button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;font-size:16px;background:#fff;color:var(--m);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:62;overflow:hidden}
+.bub{position:absolute;bottom:90px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;color:#22070c;font:800 17px "Baloo Da 2",sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:bubup 3.2s ease-out forwards;white-space:nowrap}
+.bub .face{width:34px;height:34px;font-size:14px}
+@keyframes bubup{0%{opacity:0;transform:translateY(20px) scale(.6)}10%{opacity:1;transform:translateY(0) scale(1.05)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-260px)}}
+.tst{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#22070c;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;font-size:16px;width:max-content;max-width:90vw;text-align:center;z-index:85}
+.tst.on{opacity:1;transform:translate(-50%,0)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .modes[hidden]{display:none}
 .mode{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px;background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none;line-height:1.2}
@@ -387,7 +440,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
   <div class="mychip" id="mychip" hidden></div>
   <div id="seats"></div>
   <div class="order" id="order"><span id="c-from">রাজার হুকুম</span><b id="c-order"></b><span id="c-sub" style="font-size:15px;opacity:.9"></span></div>
-  <div class="panel"><div class="cuffs" id="cuffs"></div><p class="left" id="c-left"></p><div class="sus" id="sus"></div></div>
+  <div class="panel"><div class="ctimer" id="ctimer" hidden><div class="ctbar"><i id="ctfill"></i></div><b id="ctnum"></b></div><div class="cuffs" id="cuffs"></div><p class="left" id="c-left"></p><p class="vline" id="vline" hidden></p><div class="sus" id="sus"></div></div>
   <button class="go gold" id="c-done" disabled>ফলাফল দেখাও</button>
 </section>
 
@@ -408,6 +461,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
 <section class="scr" id="s-res">
   <div class="res" id="res"></div>
   <div class="panel"><h2>এই রাউন্ডের চিট</h2><table class="rtab" id="rtab"></table></div>
+  <div class="panel" id="vpanel" hidden><h2>গোপন ভোটের ফলাফল</h2><div class="vlist" id="vlist"></div><p class="hint">চোর বা ডাকাতকে ঠিক ভোট দিলে +২০০ বোনাস</p></div>
   <div class="panel"><div class="meta"><h2>পয়েন্ট টেবিল</h2><span class="hint" id="roundN"></span></div><table class="score" id="score"></table></div>
   <div style="display:flex;gap:10px"><button class="ghost" id="toSetup" style="flex:1">সেটিং</button><button class="gold" id="again" style="flex:1">পরের রাউন্ড</button></div>
   <button class="finish" id="finish1">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button>
@@ -435,6 +489,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
 <section class="scr" id="s-final">
   <div class="champ"><p>নতুন রাজা</p><div class="podium" id="podium"></div></div>
   <p class="hint" id="f-sub" style="text-align:center;margin:-4px 0 12px"></p>
+  <div class="awards" id="awards"></div>
   <div class="panel"><h2>চূড়ান্ত র‍্যাঙ্কিং</h2><table class="score" id="f-score"></table></div>
   <button class="go gold" id="newGame">নতুন খেলা শুরু করো</button>
   <p class="hint owait" id="f-wait" hidden>হোস্ট নতুন খেলা শুরু করতে পারবে।</p>
@@ -490,17 +545,17 @@ const first=s=>{try{const it=new Intl.Segmenter('bn',{granularity:'grapheme'}).s
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let T=[];const later=(f,ms)=>T.push(setTimeout(f,ms));const clearT=()=>{T.forEach(clearTimeout);T=[]};
 
-let st={players:['খেলোয়াড় ১','খেলোয়াড় ২','খেলোয়াড় ৩','খেলোয়াড় ৪'],snd:true,pics:[]};
+let st={players:['খেলোয়াড় ১','খেলোয়াড় ২','খেলোয়াড় ৩','খেলোয়াড় ৪'],snd:true,pics:[],len:'r5',tmr:90};
 const okPic=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
-try{const s=JSON.parse(localStorage.getItem('rmcp-bn')||'null');if(s&&Array.isArray(s.players)){st.players=s.players.slice(0,10);if(s.snd===false)st.snd=false;if(Array.isArray(s.pics))st.pics=s.pics.slice(0,10).map(okPic)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('rmcp-bn')||'null');if(s&&Array.isArray(s.players)){st.players=s.players.slice(0,10);if(s.snd===false)st.snd=false;if(Array.isArray(s.pics))st.pics=s.pics.slice(0,10).map(okPic);if(/^(r\d+|p\d+|inf)$/.test(s.len))st.len=s.len;if([0,60,90,120].includes(s.tmr))st.tmr=s.tmr}}catch(e){}
 const save=()=>{try{localStorage.setItem('rmcp-bn',JSON.stringify(st))}catch(e){try{localStorage.setItem('rmcp-bn',JSON.stringify({...st,pics:[]}))}catch(e2){}}};
 const faceOf=(pic,name,idx,cls)=>pic?`<img class="face ${cls||''}" src="${pic}" alt="">`:`<span class="face ${cls||''}" style="background:${AVC[(idx<0?0:idx)%10]}">${esc(first(String(name).trim()||'?'))}</span>`;
 const faceByName=(n,cls)=>{const i=names().indexOf(n);return faceOf(i<0?null:st.pics[i],n,i<0?[...n].length:i,cls)};
 const gFace=(i,cls)=>faceOf(G.pics[i],G.ps[i],i,cls);
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#2a1a00"/><circle cx="12" cy="13" r="3.5" fill="#e8b923"/></svg>';
-let score={},rounds=0,lastGain={},G=null;
-try{const s=JSON.parse(localStorage.getItem('rmcp-bn-score')||'null');if(s){score=s.score||{};rounds=s.rounds||0}}catch(e){}
-const saveScore=()=>{try{localStorage.setItem('rmcp-bn-score',JSON.stringify({score,rounds}))}catch(e){}};
+let score={},rounds=0,lastGain={},G=null,stats={};
+try{const s=JSON.parse(localStorage.getItem('rmcp-bn-score')||'null');if(s){score=s.score||{};rounds=s.rounds||0;stats=s.stats||{}}}catch(e){}
+const saveScore=()=>{try{localStorage.setItem('rmcp-bn-score',JSON.stringify({score,rounds,stats}))}catch(e){}};
 
 /* ---------- sound (synthesised, no files) ---------- */
 let AC=null;
@@ -540,7 +595,7 @@ function fireworks(n){for(let k=0;k<n;k++)later(()=>{const x=innerWidth*(.2+Math
 /* ---------- ripple ---------- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('file')||b.classList.contains('avb')||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));try{setBar(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 const rolesFor=n=>ROLES.slice(0,n);
 const crimCount=n=>rolesFor(n).filter(r=>r.crim).length;
 const names=()=>st.players.map((p,i)=>p.trim()||'খেলোয়াড় '+bn(i+1));
@@ -621,10 +676,44 @@ function flipRank(tb,prevOrder,prev,cur){cur=cur||score;
 }
 function drawLive(){const has=rounds>0;$('live').style.display=has?'':'none';if(has){$('liveScore').innerHTML=rankHTML();$('liveN').textContent=bn(rounds)+' রাউন্ড খেলা হয়েছে'}}
 
+
+/* ---------- match settings, timer, awards (both modes) ---------- */
+const LENS=[['r3','৩ রাউন্ড'],['r5','৫ রাউন্ড'],['r10','১০ রাউন্ড'],['p3000','৩০০০ পয়েন্ট'],['p5000','৫০০০ পয়েন্ট'],['inf','সীমাহীন']];
+const TMRS=[[60,'৬০ সেকেন্ড'],[90,'৯০ সেকেন্ড'],[120,'১২০ সেকেন্ড'],[0,'সময় নেই']];
+const lenN=c=>parseInt(String(c.len).slice(1),10)||0;
+function matchOver(c,rds,sc){if(!c||c.len==='inf')return false;if(c.len[0]==='r')return rds>=lenN(c);return Object.values(sc||{}).some(v=>v>=lenN(c))}
+function lenLabel(c,rds){if(!c||c.len==='inf')return bn(rds)+' রাউন্ড শেষ';if(c.len[0]==='r')return `রাউন্ড ${bn(rds)} / ${bn(lenN(c))}`;return `${bn(rds)} রাউন্ড · লক্ষ্য ${bn(lenN(c))} পয়েন্ট`}
+function cfgText(c){const L=(LENS.find(x=>x[0]===c.len)||LENS[1])[1],T=c.tmr?`পুলিশের সময় ${bn(c.tmr)} সেকেন্ড`:'পুলিশের সময়ের সীমা নেই';return `ম্যাচ: ${L} · ${T}`}
+function drawCfg(){
+  $('cfgLen').innerHTML=LENS.map(([k,t])=>`<button class="chip" data-len="${k}" aria-pressed="${st.len===k}">${t}</button>`).join('');
+  $('cfgTmr').innerHTML=TMRS.map(([k,t])=>`<button class="chip" data-tmr="${k}" aria-pressed="${st.tmr===k}">${t}</button>`).join('');
+  $('cfgHint').textContent=(st.len==='inf'?'যতক্ষণ খুশি খেলো, শেষে "খেলা শেষ করো" চাপো।':st.len[0]==='r'?`${bn(lenN(st))} রাউন্ড শেষে ম্যাচ শেষ হবে।`:`কেউ ${bn(lenN(st))} পয়েন্টে পৌঁছালে ম্যাচ শেষ।`)+(HAS_NET?' অনলাইনে হোস্টের সেটিং চলবে।':'');
+}
+$('cfgPanel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sfx.tap();if(b.dataset.len)st.len=b.dataset.len;if(b.dataset.tmr!=null)st.tmr=+b.dataset.tmr;save();drawCfg()});
+let TM=null;
+function stopTimer(){clearTimeout(TM);TM=null}
+function startTimer(ends,total,isDone,onEnd){
+  stopTimer();const el=$('ctimer');el.className='ctimer';if(!ends||!total){el.hidden=true;return}el.hidden=false;let last=-1,fired=false;
+  const step=()=>{if(isDone()){stopTimer();el.classList.remove('hurry');return}
+    const ms=ends-Date.now(),sec=Math.max(0,Math.ceil(ms/1000));
+    $('ctnum').textContent=sec>0?bn(Math.floor(sec/60))+':'+bn(String(sec%60).padStart(2,'0')):'সময় শেষ!';
+    $('ctfill').style.width=Math.max(0,Math.min(100,ms/(total*10)))+'%';
+    el.classList.toggle('hurry',sec<=10&&sec>0);
+    if(sec!==last){last=sec;if(sec<=10&&sec>0)tone(sec<=3?1250:900,0,.07,'square',.05)}
+    if(ms<=0){if(!fired){fired=true;el.classList.remove('hurry');el.classList.add('over');sfx.stamp();if(onEnd)onEnd()}return}
+    TM=setTimeout(step,200)};
+  step()}
+function addStat(obj,k,f,v){(obj[k]=obj[k]||{pc:0,esc:0,luck:0,vr:0})[f]+=v}
+function awardsHTML(items){
+  const A=[['pc','police','সেরা পুলিশ',v=>`${bn(v)} জন অপরাধী ধরেছে`],['esc','chor','চালাক চোর',v=>`${bn(v)} বার পালিয়েছে`],['luck','raja','ভাগ্যবান',v=>`চিট থেকে ${bn(v)} পয়েন্ট`],['vr','goyenda','সেরা গোয়েন্দা',v=>`${bn(v)}টা ঠিক ভোট`]];
+  let n=0;return A.map(([f,ic,title,txt])=>{const best=items.filter(x=>(x[f]||0)>0).sort((a,b)=>b[f]-a[f])[0];if(!best)return '';
+    return `<div class="award" style="--i:${n++}"><span class="aico">${ico(ic)}</span><div class="at">${title}</div>${best.face}<b>${esc(best.name)}</b><small>${txt(best[f])}</small></div>`}).join('')}
+function toast(m){const t=$('tst');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+
 /* ---------- deal: chits on the court floor ---------- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startRound(){
-  clearT();
+  clearT();if(rounds>0&&matchOver(st,rounds,score)){toast('ম্যাচ শেষ হয়ে গেছে!');finishGame();return}
   const ps=names(),n=ps.length;
   G={ps,pics:ps.map((_,i)=>st.pics[i]||null),chits:shuffle(rolesFor(n).slice()),roles:new Array(n).fill(null),k:crimCount(n),left:ps.map((_,i)=>i),cur:-1,done:0,busy:true,picks:[],scored:false,lock:true};
   ps.forEach(p=>{if(!(p in score))score[p]=0});
@@ -640,7 +729,7 @@ function layFloor(nn){
   const W=fl.clientWidth||340,H=fl.clientHeight||320,cols=n<=4?2:n<=9?3:4,rows=Math.ceil(n/cols);
   fl.innerHTML=Array.from({length:n},(_,j)=>{const r=Math.floor(j/cols),cc=j-r*cols,inRow=r===rows-1?n-r*cols:cols;
     const x=12+76*((cc+.5+(cols-inRow)/2)/cols)+(Math.random()-.5)*9,y=12+70*((r+.5)/rows)+(Math.random()-.5)*8,rot=Math.round((Math.random()-.5)*60);
-    return `<button class="mini" data-c="${j}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${rot}deg;--i:${j};--fx:${Math.round(W/2-x*W/100)}px;--fy:${Math.round(H/2-y*H/100)}px" aria-label="চিট ${bn(j+1)}"></button>`}).join('');
+    return `<button class="mini" data-c="${j}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${rot}deg;--i:${j};--fx:${Math.round(W/2-x*W/100)}px;--fy:${Math.round(H/2-y*H/100)}px" aria-label="চিট ${bn(j+1)}"></button>`}).join('')+'<div class="cd" id="cd"></div>';
 }
 function drawPicked(newI){$('picked').innerHTML=G.ps.map((p,i)=>`<span class="pk ${G.roles[i]?'ok':''} ${i===newI?'new':''}" title="${esc(p)}">${gFace(i)}</span>`).join('')}
 function showCaller(i){$('d-face').innerHTML=gFace(i);$('d-name').textContent=G.ps[i]}
@@ -685,6 +774,7 @@ $('d-btn').onclick=()=>{
 /* ---------- court ---------- */
 const idxOf=f=>G.roles.findIndex(f);
 function enterCourt(){
+  stopTimer();$('ctimer').hidden=true;$('vline').hidden=true;
   const L=leaderOf(G.roles);
   const open=G.ps.map((p,i)=>i).filter(i=>!G.roles[i].hide).sort((a,b)=>{const ra=G.roles[a],rb=G.roles[b];const w=r=>r===L?2:r.police?1:0;return w(rb)-w(ra)||rb.p-ra.p});
   $('seats').innerHTML=open.map(i=>{const r=G.roles[i];return `<div class="seat ${r===L?'lead':''} ${r.police?'police':''}"><span class="sface">${gFace(i)}<span class="ricon">${ico(r.k)}</span></span><div><div class="t">${r.n} · ${bn(r.p)}</div><div class="n">${esc(G.ps[i])}</div></div></div>`}).join('');
@@ -707,8 +797,9 @@ function enterCourt(){
     else if(el.classList.contains('police'))sfx.siren();else sfx.tap()},t0+j*gap));
   const tEnd=t0+seats.length*gap;
   later(()=>{$('order').classList.add('in');sfx.stamp();shake()},tEnd+(RM?0:300));
-  later(()=>{$('sus').classList.add('in');G.lock=false},tEnd+(RM?0:800));
+  later(()=>{$('sus').classList.add('in');G.lock=false;const Gr=G;startTimer(st.tmr?Date.now()+st.tmr*1000:0,st.tmr,()=>!G||G!==Gr||G.picks.length>=G.k,()=>{$('c-left').textContent='সময় শেষ! এলোমেলোভাবে ধরা হচ্ছে…';offAuto()})},tEnd+(RM?0:800));
 }
+function offAuto(){if(!G||G.picks.length>=G.k)return;if(G.lock){later(offAuto,400);return}const c=[...document.querySelectorAll('#sus .file:not(.flipped)')];if(!c.length)return;offCatch(c[Math.floor(Math.random()*c.length)]);later(offAuto,2700)}
 function shake(){if(RM)return;const m=$('main');m.classList.remove('quake');void m.offsetWidth;m.classList.add('quake')}
 function drawCount(){
   const used=G.picks.length,left=G.k-used,caught=G.picks.filter(i=>G.roles[i].crim).length;
@@ -718,7 +809,8 @@ function drawCount(){
 }
 $('sus').addEventListener('click',e=>{
   if(ON.active){onCatch(e);return}
-  const b=e.target.closest('.file');if(!b||G.lock||b.classList.contains('flipped')||G.picks.length>=G.k)return;
+  offCatch(e.target.closest('.file'))});
+function offCatch(b){if(!b||!G||G.lock||b.classList.contains('flipped')||G.picks.length>=G.k)return;
   const i=+b.dataset.s,r=G.roles[i];G.lock=true;G.picks.push(i);drawCount();
   $('sus').classList.add('focus');b.classList.add('tense');sfx.drum(14);
   try{navigator.vibrate&&navigator.vibrate(60)}catch(err){}
@@ -730,7 +822,7 @@ $('sus').addEventListener('click',e=>{
     if(r.crim){shake();const[x,y]=ctr(b);burst(x,y,50,['#e63946','#e8b923','#fff','#1f5fbf'],{speed:9,g:.2});later(sfx.siren,250);try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(err){}}
     else{later(sfx.sad,200);try{navigator.vibrate&&navigator.vibrate(250)}catch(err){}}},wait+(RM?0:480));
   later(()=>{$('sus').classList.remove('focus');G.lock=false;if(G.picks.length>=G.k){$('c-done').disabled=false}},wait+(RM?0:1100));
-});
+}
 
 /* ---------- results ---------- */
 function settle(){
@@ -741,11 +833,12 @@ function settle(){
     if(r.police)g=share*G.picks.filter(j=>G.roles[j].crim).length;
     else if(r.crim)g=G.picks.includes(i)?0:share;
     else g=r.p;
+    if(r.police)addStat(stats,p,'pc',G.picks.filter(j=>G.roles[j].crim).length);else if(r.crim){if(!G.picks.includes(i))addStat(stats,p,'esc',1)}else addStat(stats,p,'luck',r.p);
     G.round[p]=g;if(g){score[p]=(score[p]||0)+g;lastGain[p]=g}});
   saveScore();
 }
 $('c-done').onclick=()=>{
-  clearT();settle();
+  clearT();stopTimer();settle();
   const caught=G.picks.filter(i=>G.roles[i].crim).length,pn=G.ps[idxOf(r=>r.police)];
   const r=$('res'),feet='<div class="feet">'+Array.from({length:12},(_,i)=>`<span style="left:${4+i*8}%;--i:${i}"></span>`).join('')+'</div>';
   if(caught===G.k){r.className='res';r.innerHTML=`<h2>সব অপরাধী ধরা পড়েছে!</h2><div>সাবাস ${esc(pn)}! পুলিশ পেল ${bn(G.round[pn])} পয়েন্ট।</div>`;later(confetti,300);later(sfx.fanfare,250)}
@@ -754,7 +847,9 @@ $('c-done').onclick=()=>{
   $('rtab').innerHTML=G.ps.map((p,i)=>{const ro=G.roles[i];return `<tr style="--i:${i}"><td><span class="rn"><span class="sface">${gFace(i)}<span class="ricon">${ico(ro.k)}</span></span><span>${esc(p)} <span class="hint" style="margin:0">· ${ro.n}${ro.hide?' (লুকানো)':''}</span></span></span></td><td class="g" data-g="${G.round[p]}">০</td></tr>`}).join('');
   show('s-res');
   document.querySelectorAll('#rtab .g').forEach((td,i)=>{const g=+td.dataset.g;later(()=>{if(g){td.textContent='+০';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);td.textContent='+'+bn(Math.round(g*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};RM?td.textContent='+'+bn(g):requestAnimationFrame(step)}},RM?0:400+i*60)});
-  $('score').innerHTML=rankHTML(G.ps,lastGain,G.prevOrder);$('roundN').textContent=bn(rounds)+' রাউন্ড শেষ';
+  $('score').innerHTML=rankHTML(G.ps,lastGain,G.prevOrder);$('roundN').textContent=lenLabel(st,rounds);$('vpanel').hidden=true;
+  const over=matchOver(st,rounds,score);$('again').hidden=over;$('finish1').hidden=false;$('finish1').className=over?'go gold':'finish';$('finish1').textContent=over?'ম্যাচ শেষ! চূড়ান্ত ফলাফল দেখো':'খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';
+  if(over)r.insertAdjacentHTML('beforeend','<div style="margin-top:8px;font-weight:700">ম্যাচ শেষ!</div>');
   if(!RM)flipRank($('score'),G.prevOrder,G.prev);
 };
 
@@ -765,14 +860,16 @@ function finishGame(){
   const col=(p,cls,place)=>p==null?'<div></div>':`<div class="pcol ${cls}">${place===1?'<svg class="pcrown" viewBox="0 0 64 64" aria-hidden="true">'+ICON.raja+'</svg>':''}${faceByName(p)}<div class="pn">${esc(p)}</div><div class="pp">${bn(score[p])} পয়েন্ট</div><div class="blk">${bn(place)}</div></div>`;
   $('podium').innerHTML=rounds?col(order[1],'p2',2)+col(order[0],'p1',1)+col(order[2],'p3',3):'<p style="grid-column:1/-1;padding:20px 0">কোনো রাউন্ড খেলা হয়নি</p>';
   $('f-sub').textContent=rounds?`মোট ${bn(rounds)} রাউন্ড${winners.length>1?' · '+winners.join(' ও ')+' — সমান সমান!':''}`:'';
-  $('f-score').innerHTML=rankHTML();show('s-final');
+  $('f-score').innerHTML=rankHTML();
+  $('awards').innerHTML=rounds?awardsHTML(Object.keys(score).map(n=>({name:n,face:faceByName(n),...(stats[n]||{})}))):'';
+  show('s-final');
   if(rounds){later(sfx.drum.bind(null,12),100);later(sfx.fanfare,1700);later(()=>fireworks(5),1900);later(confetti,1800)}
 }
 $('start').onclick=startRound;
 $('again').onclick=()=>{if(ON.active){if(ON.isHost)hostStart();return}startRound()};
 $('toSetup').onclick=()=>{if(ON.active){leaveRoom(false);return}clearT();drawLive();show('s-setup')};
 $('finish1').onclick=()=>{if(ON.active){if(ON.isHost)hostFinish();return}finishGame()};$('finish2').onclick=finishGame;
-$('newGame').onclick=()=>{if(ON.active){if(ON.isHost)hostNewGame();return}clearT();score={};rounds=0;lastGain={};G=null;st.pics=[];save();saveScore();drawLive();drawPlayers();show('s-setup')};
+$('newGame').onclick=()=>{if(ON.active){if(ON.isHost)hostNewGame();return}clearT();score={};rounds=0;lastGain={};G=null;st.pics=[];stats={};save();saveScore();drawLive();drawPlayers();show('s-setup')};
 
 /* ---------- header dust ---------- */
 if(!RM){const h=$('hdr');for(let i=0;i<14;i++){const d=document.createElement('span');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(4+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';h.appendChild(d)}}
@@ -834,7 +931,7 @@ async function openRoom(asHost,code){
     else{ON.base='chorpolice/bd1/'+code+'/';ON.client=await mconnect(code,{topic:ON.base+'h',payload:JSON.stringify({t:'gone',id:ON.me.id}),qos:1,retain:false})}
     ON.room=code;ON.isHost=asHost;ON.active=true;ON.snap=null;ON.myRole=null;ON.pics={};ON.hostKey=null;ON.hostPubStr='';
     ON.client.on('message',onMsg);
-    ON.client.subscribe([ON.base+'s',ON.base+'p/'+ON.me.id,ON.base+'pic/+'].concat(asHost?[ON.base+'h']:[]),{qos:1});
+    ON.client.subscribe([ON.base+'s',ON.base+'p/'+ON.me.id,ON.base+'pic/+',ON.base+'r'].concat(asHost?[ON.base+'h']:[]),{qos:1});
     setNet(true);pubMyPic();
     $('l-code').textContent=code;$('l-list').innerHTML='';$('l-start').hidden=!asHost;$('l-wait').hidden=asHost;$('l-count').textContent='';
     show('s-lobby');
@@ -849,13 +946,14 @@ function leaveRoom(quiet,msg){
       else{if(!quiet)send({t:'bye'});pub('pic/'+ON.me.id,'',true)}}catch(e){}
   const c=ON.client;setTimeout(()=>{try{c&&c.end(true)}catch(e){}},400);
   ON.client=null;ON.active=false;ON.isHost=false;ON.snap=null;H=null;
-  $('netpill').hidden=true;$('lostv').hidden=true;$('pickv').classList.remove('on');$('curtain').className='';
+  stopTimer();$('netpill').hidden=true;$('lostv').hidden=true;$('rbar').hidden=true;document.body.classList.remove('hasbar');$('finish1').className='finish';$('finish1').textContent='খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';$('vpanel').hidden=true;$('pickv').classList.remove('on');$('curtain').className='';
   ['r-wait','f-wait','f-leave'].forEach(i=>$(i).hidden=true);
   $('c-done').style.display='';$('again').hidden=$('finish1').hidden=$('newGame').hidden=false;$('toSetup').textContent='সেটিং';$('mychip').hidden=true;
   fillChit(null);setFold(0);show('s-setup');oErr(msg||'');
 }
 function onMsg(topic,buf){
   const sub=topic.slice(ON.base.length),txt=buf.toString();
+  if(sub==='r'){try{const m=JSON.parse(txt);const id=cleanId(m&&m.id);if(id&&Number.isInteger(m.i)&&m.i>=0&&m.i<RX.length)showBubble(id,m.i)}catch(e){}return}
   if(sub.startsWith('pic/')){const id=cleanId(sub.slice(4));if(id&&id!==ON.me.id){ON.pics[id]=okPic(txt);refreshFaces()}return}
   if(!txt)return;let m;try{m=JSON.parse(txt)}catch(e){return}if(!m||typeof m!=='object')return;
   if(sub==='s'){if(!ON.isHost)onSnap(m);return}
@@ -893,26 +991,36 @@ function onLobby(s){
   $('l-list').innerHTML=s.players.map(x=>`<div class="lp ${x.off?'off':''}">${faceOn(x.id)}<b>${esc(x.name)}${meTag(x.id)}</b>${x.id===s.host?'<span class="tag">হোস্ট</span>':''}</div>`).join('');
   $('l-count').textContent=`${bn(n)} জন · দরকার ৪–১০ জন`;
   $('l-start').hidden=!ON.isHost;$('l-wait').hidden=ON.isHost;
+  $('l-cfg').textContent=s.cfg?cfgText(s.cfg):'';
   $('l-start').disabled=n<4||n>10;$('l-start').textContent=n<4?`আরও ${bn(4-n)} জন লাগবে`:(s.rounds?'পরের রাউন্ড শুরু করো':'খেলা শুরু করো');
 }
 function drawPickedOn(s){const d=s.deal;if(!d)return;$('picked').innerHTML=s.players.map(x=>`<span class="pk ${d.done.includes(x.id)?'ok':''}" title="${esc(x.name)}">${faceOn(x.id)}</span>`).join('')}
+function holdOf(s,id){const t=s.deal&&s.deal.taken||{};const c=Object.keys(t).find(k=>t[k]===id);return c==null?null:+c}
 function onDeal(s,entering){
-  const d=s.deal;if(!d)return;
-  if(entering){clearT();show('s-deal');ON.callSeq=-1;ON.taken={};ON.viewOpen=false;ON.pickSent=false;$('pickv').classList.remove('on');fillChit(null);setFold(0);
+  const d=s.deal;if(!d)return;const me=ON.me.id,mine=holdOf(s,me),done=d.done.includes(me);
+  if(entering){clearT();show('s-deal');ON.taken={};ON.viewOpen=false;ON.pickSent=false;ON.pickC=-1;$('pickv').classList.remove('on');fillChit(null);setFold(0);
     if(!ON.myRole||ON.myRole.r!==s.round)ON.myRole=null;
-    layFloor(d.n);$('caller').classList.remove('land');$('d-step').textContent='';$('d-face').innerHTML='';$('d-name').textContent='চিট ছড়ানো হচ্ছে…';$('d-sub').textContent='';
+    layFloor(d.n);$('caller').classList.remove('land');$('d-step').textContent='সবাই একসাথে!';$('d-face').innerHTML=faceOn(me);$('d-name').textContent='দরবারে চিট ছড়ানো হলো';$('d-sub').textContent='গোনা শেষ হলেই ঝাঁপিয়ে পড়ো!';
     later(()=>{try{$('caller').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}catch(e){}},120);
-    for(let i=0;i<d.n;i++)later(()=>noise(0,.09,.3,2400+Math.random()*1600,.7),RM?0:150+i*70)}
-  Object.keys(d.taken||{}).forEach(c=>{if(ON.taken[c])return;ON.taken[c]=d.taken[c];const m=document.querySelector(`#floor .mini[data-c="${+c}"]`);if(!m)return;
-    if(entering)m.classList.add('gone');else{m.classList.add('take');sfx.paper();later(()=>m.classList.add('gone'),450)}});
-  drawPickedOn(s);
-  $('d-step').textContent=`${bn(Math.min(d.done.length+1,d.n))} / ${bn(d.n)}`;
-  if(d.cur&&d.callSeq!==ON.callSeq){ON.callSeq=d.callSeq;ON.pickSent=false;$('floor').classList.remove('live');
-    const pool=s.players.map(x=>x.id).filter(id=>!d.done.includes(id));
-    const go=()=>roulette(pool,d.cur);if(entering)later(go,RM?0:d.n*70+700);else go()}
-  if(d.viewing){if(d.viewing===ON.me.id)tryOpenMine();else{$('floor').classList.remove('live');$('d-sub').textContent=nameOf(d.viewing)+' নিজের চিট দেখছে…'}}
-  if(!d.cur&&!d.viewing&&d.done.length===d.n){$('d-sub').textContent='সবাই চিট তুলেছে!'}
+    for(let i=0;i<d.n;i++)later(()=>noise(0,.09,.3,2400+Math.random()*1600,.7),RM?0:150+i*70);
+    rushCountdown(d.go)}
+  Object.keys(d.taken||{}).forEach(c=>{if(ON.taken[c])return;const who=d.taken[c];ON.taken[c]=who;const m=document.querySelector(`#floor .mini[data-c="${+c}"]`);if(!m)return;
+    if(entering)m.classList.add('gone');else{m.classList.add('take');sfx.paper();later(()=>m.classList.add('gone'),450);
+      if(who!==me){const t=document.createElement('div');t.className='tpop';t.style.left=m.style.left;t.style.top=m.style.top;t.innerHTML=faceOn(who)+`<span>${esc(nameOf(who))}</span>`;$('floor').appendChild(t);later(()=>t.remove(),1700)}}});
+  if(ON.pickC>=0&&mine==null&&d.taken[ON.pickC]&&d.taken[ON.pickC]!==me){ON.pickC=-1;ON.pickSent=false;toast('নিয়ে গেছে! আরেকটা তোলো');sfx.sad();const f=$('floor');f.classList.remove('shakeit');void f.offsetWidth;f.classList.add('shakeit');try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+  const grabbing=Date.now()>=d.go;
+  $('floor').classList.toggle('live',grabbing&&mine==null&&!ON.pickSent);
+  const nTaken=Object.keys(d.taken).length;
+  $('picked').innerHTML=s.players.map(x=>`<span class="pk ${d.done.includes(x.id)?'ok':holdOf(s,x.id)!=null?'hold':''}" title="${esc(x.name)}">${faceOn(x.id)}</span>`).join('');
+  if(mine!=null){$('d-name').textContent=done?'দেখা হয়ে গেছে':'তোমার চিট পেয়েছ!';$('d-sub').textContent=done?`অপেক্ষা করো — ${bn(d.n-d.done.length)} জন এখনও দেখছে…`:'চিটটা খুলে দেখো';if(!done)tryOpenMine()}
+  else if(grabbing){$('d-name').textContent='তোলো! তোলো!';$('d-sub').textContent=`${bn(nTaken)} / ${bn(d.n)} চিট তোলা হয়েছে`}
 }
+function rushCountdown(go){
+  let lastN=-1;const step=()=>{const s=ON.snap;if(!s||s.phase!=='deal')return;const cd=$('cd');if(!cd)return;const ms=go-Date.now();
+    if(ms<=0){cd.dataset.n='go';cd.textContent='তোলো!';cd.className='cd';void cd.offsetWidth;cd.className='cd show go';sfx.fanfare();try{navigator.vibrate&&navigator.vibrate([100,50,100])}catch(e){}onDeal(s,false);return}
+    const n=Math.ceil(ms/1000);if(n<=3&&n!==lastN){lastN=n;cd.textContent=bn(n);cd.className='cd';void cd.offsetWidth;cd.className='cd show';tone(n===1?880:660,0,.12,'triangle',.15)}
+    later(step,90)};
+  step()}
 function roulette(pool,pick){
   const steps=RM?0:(pool.length>1?14:3);let t=0;$('caller').classList.remove('land');$('d-sub').textContent='কে তুলবে চিট?';
   const show1=id=>{$('d-face').innerHTML=faceOn(id);$('d-name').textContent=nameOf(id)};
@@ -924,13 +1032,14 @@ function roulette(pool,pick){
     if(id===ON.me.id){$('d-sub').textContent='তোমার পালা! দরবার থেকে একটা চিট তোলো।';$('floor').classList.add('live');try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}
     else $('d-sub').textContent=nameOf(id)+' এখন চিট তুলবে…'}
 }
-function onFloorClick(e){const m=e.target.closest('.mini');const s=ON.snap;if(!m||!s||s.phase!=='deal'||s.deal.cur!==ON.me.id||ON.pickSent||m.classList.contains('take'))return;
-  if(!$('floor').classList.contains('live'))return;
-  ON.pickSent=true;$('floor').classList.remove('live');sfx.tap();send({t:'pick',c:+m.dataset.c})}
-function tryOpenMine(){const s=ON.snap;if(!s||s.phase!=='deal'||s.deal.viewing!==ON.me.id||ON.viewOpen)return;if(!ON.myRole||ON.myRole.r!==s.round)return;
+function onFloorClick(e){const m=e.target.closest('.mini');const s=ON.snap;if(!m||!s||s.phase!=='deal'||ON.pickSent||m.classList.contains('take')||m.classList.contains('gone'))return;
+  if(Date.now()<s.deal.go||holdOf(s,ON.me.id)!=null)return;
+  ON.pickSent=true;ON.pickC=+m.dataset.c;$('floor').classList.remove('live');m.classList.add('take');sfx.tap();send({t:'pick',c:ON.pickC});
+  later(()=>{const s2=ON.snap;if(ON.pickSent&&s2&&s2.phase==='deal'&&holdOf(s2,ON.me.id)==null&&ON.pickC>=0&&!s2.deal.taken[ON.pickC]){ON.pickSent=false;m.classList.remove('take');onDeal(s2,false)}},5000)}
+function tryOpenMine(){const s=ON.snap;if(!s||s.phase!=='deal'||ON.viewOpen)return;const mine=holdOf(s,ON.me.id);if(mine==null||s.deal.done.includes(ON.me.id))return;if(!ON.myRole||ON.myRole.r!==s.round)return;
   ON.viewOpen=true;const r=RK[ON.myRole.k];
   $('pk-face').innerHTML=faceOf(ON.me.pic,ON.me.name,idxOn(ON.me.id));$('pk-name').textContent=ON.me.name;
-  const left=s.players.length-s.deal.done.length;$('d-btn').textContent=left<=1?'ভাঁজ করো — রাজসভা বসবে':'ভাঁজ করো ও রেখে দাও';$('d-btn').disabled=true;
+  $('d-btn').textContent='দেখেছি — ভাঁজ করো';$('d-btn').disabled=true;
   fillChit(r);setFold(0);
   later(()=>$('pickv').classList.add('on'),RM?0:320);
   later(()=>{$('bob').classList.remove('idle');setFold(1);sfx.paper()},RM?0:950);
@@ -942,14 +1051,14 @@ function onFold(){if($('d-btn').disabled||!ON.viewOpen)return;$('d-btn').disable
 function myChip(){const s=ON.snap,c=$('mychip');if(!ON.active||!s||!ON.myRole||ON.myRole.r!==s.round||(s.phase!=='court')){c.hidden=true;return}
   const r=RK[ON.myRole.k];c.hidden=false;c.innerHTML=`${ico(r.k)}<span><small>তোমার চিট</small><br>${r.n} · ${r.crim?'০০০':bn(r.p)}</span>`}
 function onCourtEnter(s){
-  const c=s.court;if(!c)return;clearT();ON.cpicks=0;ON.courtReady=false;ON.lockCatch=false;$('pickv').classList.remove('on');
+  const c=s.court;if(!c)return;clearT();stopTimer();ON.cpicks=0;ON.courtReady=false;ON.lockCatch=false;ON.myVote=null;$('pickv').classList.remove('on');$('ctimer').hidden=true;
   $('seats').innerHTML=c.open.map(([id,k])=>{const r=RK[k]||RK.hakim;return `<div class="seat ${k===c.leader?'lead':''} ${r.police?'police':''}"><span class="sface">${faceOn(id)}<span class="ricon">${ico(r.k)}</span></span><div><div class="t">${r.n} · ${bn(r.p)}</div><div class="n">${esc(nameOf(id))}${meTag(id)}</div></div></div>`}).join('');
   $('order').className='order';const L=RK[c.leader]||RK.hakim;$('c-from').textContent=(OWN[L.k]||L.n+'র')+' হুকুম';
   $('c-order').textContent=c.K>1?`পুলিশ, ${bn(c.K)} অপরাধী ধরো!`:'পুলিশ, চোর ধরো!';
-  $('c-sub').textContent=c.police===ON.me.id?'তুমিই পুলিশ! লুকানোদের জেরা করো, তারপর নিজের ফোনে ধরো।':`পুলিশ ${nameOf(c.police)} সবাইকে জেরা করে চোর ধরবে।`;
   const iAmPolice=c.police===ON.me.id;
+  $('c-sub').textContent=iAmPolice?'তুমিই পুলিশ! লুকানোদের জেরা করো, তারপর নিজের ফোনে ধরো।':`পুলিশ ধরার আগেই গোপনে ভোট দাও — কে চোর? ঠিক হলে +২০০!`;
   $('sus').className='sus';
-  $('sus').innerHTML=c.hidden.map((id,i)=>`<button class="file" data-o="${esc(id)}" style="--i:${i}" aria-label="${esc(nameOf(id))}"><span class="fin"><span class="ff">${faceOn(id)}<b>${esc(nameOf(id))}${meTag(id)}</b><small>লুকানো${iAmPolice?' · ধরো!':''}</small></span><span class="fb"></span></span><span class="stampx"></span></button>`).join('');
+  $('sus').innerHTML=c.hidden.map((id,i)=>`<button class="file" data-o="${esc(id)}" style="--i:${i}" aria-label="${esc(nameOf(id))}"><span class="fin"><span class="ff">${faceOn(id)}<b>${esc(nameOf(id))}${meTag(id)}</b><small>${iAmPolice?'লুকানো · ধরো!':id===ON.me.id?'লুকানো (তুমি)':'লুকানো · ভোট দাও'}</small></span><span class="fb"></span></span><span class="stampx"></span></button>`).join('');
   $('c-done').style.display='none';myChip();drawCountOn(s);show('s-court');
   const cu=$('curtain');cu.className='show';void cu.offsetWidth;sfx.drum(10);
   later(()=>cu.classList.add('open'),RM?0:350);later(()=>{cu.className=''},RM?10:1700);
@@ -957,11 +1066,14 @@ function onCourtEnter(s){
   seats.forEach((el,j)=>later(()=>{el.classList.add('in');if(el.classList.contains('lead')){sfx.fanfare();later(()=>{const[x,y]=ctr(el.querySelector('.sface'));burst(x,y,40,['#e8b923','#f6d566','#fff'],{speed:7,g:.08,shape:'star',size:10})},450)}else if(el.classList.contains('police'))sfx.siren();else sfx.tap()},t0+j*gap));
   const tEnd=t0+seats.length*gap;
   later(()=>{$('order').classList.add('in');sfx.stamp();shake()},tEnd+(RM?0:300));
-  later(()=>{$('sus').classList.add('in');ON.courtReady=true;onCourtUpdate(ON.snap,true)},tEnd+(RM?0:800));
+  later(()=>{$('sus').classList.add('in');ON.courtReady=true;onCourtUpdate(ON.snap,true);const S=ON.snap;
+    if(S&&S.court&&S.court.ends)startTimer(S.court.ends,S.cfg&&S.cfg.tmr||90,()=>{const x=ON.snap;return !x||x.phase!=='court'||x.round!==S.round||x.court.picks.length>=x.court.K},()=>{$('c-left').textContent='সময় শেষ! এলোমেলোভাবে ধরা হচ্ছে…'})},tEnd+(RM?0:800));
 }
 function drawCountOn(s){const c=s.court,used=c.picks.length,left=c.K-used,caught=c.picks.filter(p=>p[2]).length;
   $('cuffs').innerHTML=Array.from({length:c.K},(_,i)=>CUFF.replace('<svg',`<svg class="${i<used?'used':''}"`)).join('');
-  $('c-left').textContent=left>0?(c.police===ON.me.id?`তোমার আর ${bn(left)}টা সুযোগ বাকি`:`পুলিশ ${nameOf(c.police)}-এর আর ${bn(left)}টা সুযোগ`):`ধরা পড়েছে ${bn(caught)} / ${bn(c.K)} জন — ফলাফল আসছে…`}
+  $('c-left').textContent=left>0?(c.police===ON.me.id?`তোমার আর ${bn(left)}টা সুযোগ বাকি`:`পুলিশ ${nameOf(c.police)}-এর আর ${bn(left)}টা সুযোগ`):`ধরা পড়েছে ${bn(caught)} / ${bn(c.K)} জন — ফলাফল আসছে…`;
+  const voters=s.players.length-1,v=(c.voted||[]).length,vl=$('vline');vl.hidden=false;
+  vl.textContent=used>0?`ভোট বন্ধ · ${bn(v)} জন ভোট দিয়েছে`:(c.police===ON.me.id?`${bn(v)} / ${bn(voters)} জন গোপনে ভোট দিয়েছে`:ON.myVote?`তোমার ভোট দেওয়া হয়েছে · ${bn(v)} / ${bn(voters)}`:`পুলিশ ধরার আগে ভোট দাও · ${bn(v)} / ${bn(voters)}`)}
 function onCourtUpdate(s,instant){
   if(!ON.courtReady||!s||!s.court)return;const c=s.court;drawCountOn(s);myChip();
   while(ON.cpicks<c.picks.length){const [id,k,hit]=c.picks[ON.cpicks],delay=instant?0:ON.cpicks*0;ON.cpicks++;revealPick(id,k,hit,instant)}
@@ -973,21 +1085,32 @@ function revealPick(id,k,hit,instant){const b=document.querySelector(`#sus .file
   later(()=>{b.classList.remove('tense');fill()},1350);
   later(()=>{b.classList.add('stamped');sfx.stamp();if(hit){shake();const[x,y]=ctr(b);burst(x,y,50,['#e63946','#e8b923','#fff','#1f5fbf'],{speed:9,g:.2});later(sfx.siren,250)}else later(sfx.sad,200)},1830);
   later(()=>{$('sus').classList.remove('focus');ON.lockCatch=false},2450)}
-function onCatch(e){const b=e.target.closest('.file');const s=ON.snap;if(!b||!s||s.phase!=='court'||!ON.courtReady||ON.lockCatch)return;const c=s.court;
-  if(c.police!==ON.me.id||c.picks.length>=c.K||b.classList.contains('flipped'))return;
-  ON.lockCatch=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}send({t:'catch',target:b.dataset.o});later(()=>{if(ON.lockCatch&&ON.snap&&ON.snap.court&&ON.snap.court.picks.length===ON.cpicks)ON.lockCatch=false},4000)}
+function onCatch(e){const b=e.target.closest('.file');const s=ON.snap;if(!b||!s||s.phase!=='court'||!ON.courtReady)return;const c=s.court,t=b.dataset.o;
+  if(c.police!==ON.me.id){
+    if(b.classList.contains('flipped')||t===ON.me.id)return;
+    if(c.picks.length>0){toast('ভোট বন্ধ — পুলিশ ধরা শুরু করেছে');return}
+    if(ON.myVote){toast('তুমি আগেই ভোট দিয়েছ');return}
+    ON.myVote=t;b.classList.add('myvote');b.querySelector('.ff small').textContent='তোমার ভোট';sfx.chime();try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}
+    send({t:'vote',target:t});drawCountOn(s);return}
+  if(ON.lockCatch||c.picks.length>=c.K||b.classList.contains('flipped'))return;
+  ON.lockCatch=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}send({t:'catch',target:t});later(()=>{if(ON.lockCatch&&ON.snap&&ON.snap.court&&ON.snap.court.picks.length===ON.cpicks)ON.lockCatch=false},4000)}
 function rankOn(s,gain,prevOrder){const order=s.players.map(x=>x.id).sort((a,b)=>(s.scores[b]||0)-(s.scores[a]||0));let rank=0,prev=null;
   return order.map((id,i)=>{const v=s.scores[id]||0;if(v!==prev){rank=i+1;prev=v}const g=gain&&gain[id]?`<span class="up">+${bn(gain[id])}</span>`:'';const pi=prevOrder?prevOrder.indexOf(id):-1,ar=prevOrder&&pi>i?`<span class="arrow">▲${bn(pi-i)}</span>`:'';
     return `<tr class="r${rank}" data-n="${esc(id)}"><td class="pos"><span>${bn(rank)}</span></td><td><span class="who2">${faceOn(id)}<span>${esc(nameOf(id))}${meTag(id)}${g}${ar}</span></span></td><td class="tot">${bn(v)}</td></tr>`}).join('')}
 function onResEnter(s){
-  clearT();const R=s.res;if(!R)return;const c=s.court||{K:1,police:''};const caught=R.caught,pn=nameOf(c.police);
+  clearT();stopTimer();const R=s.res;if(!R)return;const c=s.court||{K:1,police:''};const caught=R.caught,pn=nameOf(c.police);
   const r=$('res'),feet='<div class="feet">'+Array.from({length:12},(_,i)=>`<span style="left:${4+i*8}%;--i:${i}"></span>`).join('')+'</div>';
   if(caught===c.K){r.className='res';r.innerHTML=`<h2>সব অপরাধী ধরা পড়েছে!</h2><div>সাবাস ${esc(pn)}! পুলিশ পেল ${bn(R.gain[c.police]||0)} পয়েন্ট।</div>`;later(confetti,300);later(sfx.fanfare,250)}
   else if(caught===0){r.className='res lose';r.innerHTML=`${feet}<h2>${c.K>1?'অপরাধীরা':'চোর'} পালিয়েছে!</h2><div>পুলিশ ${esc(pn)} একজনকেও ধরতে পারেনি।</div>`;later(sfx.sad,250)}
   else{r.className='res';r.innerHTML=`${feet}<h2>${bn(caught)} জন ধরা পড়েছে</h2><div>বাকি ${bn(c.K-caught)} জন পালিয়েছে পুলিশের পয়েন্ট নিয়ে!</div>`;later(sfx.sparkle,250)}
   $('rtab').innerHTML=s.players.map((x,i)=>{const ro=RK[R.roles[x.id]]||RK.proja;const g=R.gain[x.id]||0;return `<tr style="--i:${i}"><td><span class="rn"><span class="sface">${faceOn(x.id)}<span class="ricon">${ico(ro.k)}</span></span><span>${esc(x.name)}${meTag(x.id)} <span class="hint" style="margin:0">· ${ro.n}${ro.hide?' (লুকানো)':''}</span></span></span></td><td class="g">${g?'+'+bn(g):'০'}</td></tr>`}).join('');
-  $('score').innerHTML=rankOn(s,R.gain,R.prevOrder);$('roundN').textContent=bn(s.rounds)+' রাউন্ড শেষ';
-  $('again').hidden=$('finish1').hidden=!ON.isHost;$('r-wait').hidden=ON.isHost;$('toSetup').textContent='রুম ছেড়ে দাও';$('mychip').hidden=true;
+  $('score').innerHTML=rankOn(s,R.gain,R.prevOrder);$('roundN').textContent=lenLabel(s.cfg,s.rounds);
+  const over=matchOver(s.cfg,s.rounds,s.scores);
+  $('again').hidden=!ON.isHost||over;$('finish1').hidden=!ON.isHost;$('finish1').className=over?'go gold':'finish';$('finish1').textContent=over?'ম্যাচ শেষ! চূড়ান্ত ফলাফল দেখাও':'খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';
+  $('r-wait').hidden=ON.isHost;$('r-wait').textContent=over?'ম্যাচ শেষ! হোস্ট চূড়ান্ত ফলাফল দেখাবে…':'হোস্ট পরের রাউন্ড শুরু করবে…';
+  if(over)r.insertAdjacentHTML('beforeend','<div style="margin-top:8px;font-weight:700">ম্যাচ শেষ!</div>');
+  const V=R.votes||{},vids=Object.keys(V);$('vpanel').hidden=!vids.length;
+  $('vlist').innerHTML=vids.map(v=>{const t=V[v],ok=!!(RK[R.roles[t]]||{}).crim;return `<div class="vrow">${faceOn(v)}<span class="arw">→</span>${faceOn(t)}<b>${esc(nameOf(v))}${meTag(v)} ভোট দিয়েছে ${esc(nameOf(t))}-কে</b><span class="${ok?'ok':'no'}">${ok?'+২০০':'✗'}</span></div>`}).join('');$('toSetup').textContent='রুম ছেড়ে দাও';$('mychip').hidden=true;
   show('s-res');if(!RM)flipRank($('score'),R.prevOrder||[],R.prev||{},s.scores);
 }
 function onFinalEnter(s){
@@ -996,20 +1119,22 @@ function onFinalEnter(s){
   $('podium').innerHTML=s.rounds?col(order[1],'p2',2)+col(order[0],'p1',1)+col(order[2],'p3',3):'<p style="grid-column:1/-1;padding:20px 0">কোনো রাউন্ড খেলা হয়নি</p>';
   $('f-sub').textContent=s.rounds?`মোট ${bn(s.rounds)} রাউন্ড${winners.length>1?' · '+winners.map(nameOf).join(' ও ')+' — সমান সমান!':''}`:'';
   $('f-score').innerHTML=rankOn(s);
+  $('awards').innerHTML=s.rounds?awardsHTML(s.players.map(x=>({name:nameOf(x.id),face:faceOn(x.id),...((s.stats||{})[x.id]||{})}))):'';
   $('newGame').hidden=!ON.isHost;$('f-wait').hidden=ON.isHost;$('f-leave').hidden=false;
   show('s-final');if(s.rounds){later(sfx.drum.bind(null,12),100);later(sfx.fanfare,1700);later(()=>fireworks(5),1900);later(confetti,1800)}
 }
 
 /* ---- host: owns the hidden truth (who has which chit) ---- */
 let H=null;
-function hostInit(keys){H={kp:keys.kp,players:[{id:ON.me.id,name:ON.me.name}],keys:{},off:{},scores:{[ON.me.id]:0},rounds:0,round:0,phase:'lobby',v:0,roles:{},chits:[],deal:null,court:null,res:null}}
-function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,
+function hostInit(keys){H={kp:keys.kp,players:[{id:ON.me.id,name:ON.me.name}],keys:{},off:{},scores:{[ON.me.id]:0},stats:{},votes:{},cfg:{len:st.len,tmr:st.tmr},rounds:0,round:0,phase:'lobby',v:0,roles:{},chits:[],deal:null,court:null,res:null,timer:null}}
+function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,cfg:H.cfg,stats:H.stats,
   players:H.players.map(x=>({id:x.id,name:x.name,off:!!H.off[x.id]})),scores:H.scores,deal:H.deal,court:H.court,res:H.res};
   pub('s',s,true);onSnap(JSON.parse(JSON.stringify(s)))}
 function hostMsg(m){if(!H||!m)return;const id=cleanId(m.id);if(!id)return;
   if(m.t==='hello')return hostHello(id,m);
   if(m.t==='gone'||m.t==='bye'){if(id===ON.me.id)return;if(H.phase==='lobby'){H.players=H.players.filter(x=>x.id!==id)}else H.off[id]=true;publishSnap();return}
   const known=H.players.some(x=>x.id===id);if(!known)return;
+  if(m.t==='vote')return hostVote(id,cleanId(m.target));
   if(m.t==='pick')hostPick(id,m.c);else if(m.t==='fold')hostFold(id);else if(m.t==='catch')hostCatch(id,cleanId(m.target))}
 async function hostHello(id,m){
   const name=cleanName(m.name)||'খেলোয়াড়';let x=H.players.find(y=>y.id===id);
@@ -1018,31 +1143,42 @@ async function hostHello(id,m){
   delete H.off[id];
   if(m.pub&&m.pub.x&&m.pub.y){try{H.keys[id]=await derive(H.kp.privateKey,m.pub);if(H.roles[id])sendRole(id)}catch(e){}}
   publishSnap()}
-function hostStart(){if(!H||!(H.phase==='lobby'||H.phase==='res'))return;const n=H.players.length;if(n<4||n>10)return;
-  H.round++;H.chits=shuffle(rolesFor(n).map(r=>r.k));H.roles={};H.deal={n,taken:{},cur:null,callSeq:0,viewing:null,done:[]};H.court=null;H.res=null;H.phase='deal';
-  H.players.forEach(x=>pub('p/'+x.id,'',true));
-  publishSnap();const R=H.round;setTimeout(()=>{if(H&&H.round===R)hostCallNext()},n*70+1500)}
-function hostCallNext(){if(!H||H.phase!=='deal')return;const d=H.deal,left=H.players.map(x=>x.id).filter(id=>!d.done.includes(id));
-  if(!left.length){const R=H.round;setTimeout(()=>{if(H&&H.round===R&&H.phase==='deal')hostCourt()},900);return}
-  d.cur=left[Math.floor(Math.random()*left.length)];d.callSeq++;publishSnap()}
-function hostPick(id,c){const d=H.deal;c=+c;if(H.phase!=='deal'||d.cur!==id||d.viewing||!(c>=0&&c<d.n)||d.taken[c]!=null)return;
-  d.taken[c]=id;H.roles[id]=H.chits[c];d.viewing=id;d.cur=null;sendRole(id);publishSnap()}
-function hostFold(id){const d=H.deal;if(H.phase!=='deal'||d.viewing!==id)return;d.viewing=null;if(!d.done.includes(id))d.done.push(id);publishSnap();setTimeout(hostCallNext,700)}
+function hostStart(){if(!H||!(H.phase==='lobby'||H.phase==='res'))return;const n=H.players.length;if(n<4||n>10)return;if(H.rounds&&matchOver(H.cfg,H.rounds,H.scores))return;
+  H.round++;H.chits=shuffle(rolesFor(n).map(r=>r.k));H.roles={};H.votes={};clearTimeout(H.timer);
+  H.deal={n,taken:{},go:Date.now()+n*70+900+3300,done:[]};H.court=null;H.res=null;H.phase='deal';
+  H.players.forEach(x=>pub('p/'+x.id,'',true));publishSnap()}
+function hostCallNext(){}
+function hostPick(id,c){const d=H.deal;c=+c;if(H.phase!=='deal'||Date.now()<d.go-700||!(c>=0&&c<d.n)||d.taken[c]!=null)return;
+  if(Object.values(d.taken).includes(id))return;
+  d.taken[c]=id;H.roles[id]=H.chits[c];sendRole(id);
+  const holders=Object.values(d.taken),left=H.players.map(x=>x.id).filter(x=>!holders.includes(x));
+  if(left.length===1){const last=left[0],R=H.round;setTimeout(()=>{if(!H||H.round!==R||H.phase!=='deal')return;const dd=H.deal;if(Object.values(dd.taken).includes(last))return;const lc=[...Array(dd.n).keys()].find(k=>dd.taken[k]==null);if(lc==null)return;dd.taken[lc]=last;H.roles[last]=H.chits[lc];sendRole(last);publishSnap()},1300)}
+  publishSnap()}
+function hostFold(id){const d=H.deal;if(H.phase!=='deal'||!Object.values(d.taken).includes(id)||d.done.includes(id))return;d.done.push(id);publishSnap();
+  if(d.done.length>=d.n){const R=H.round;setTimeout(()=>{if(H&&H.round===R&&H.phase==='deal')hostCourt()},900)}}
 function sendRole(id){const k=H.roles[id];if(!k)return;if(id===ON.me.id){ON.myRole={k,r:H.round};tryOpenMine();return}
   const key=H.keys[id];if(!key)return;const R=H.round;enc(key,{k,r:R}).then(e=>pub('p/'+id,{t:'role',r:R,iv:e.iv,ct:e.ct},true)).catch(()=>{})}
 function hostCourt(){const n=H.players.length,ids=H.players.map(x=>x.id),R=id=>RK[H.roles[id]];
   const open=ids.filter(id=>!R(id).hide),leaderId=open.filter(id=>!R(id).police).sort((a,b)=>R(b).p-R(a).p)[0],police=open.find(id=>R(id).police);
   open.sort((a,b)=>{const w=id=>id===leaderId?2:id===police?1:0;return w(b)-w(a)||R(b).p-R(a).p});
-  H.court={open:open.map(id=>[id,H.roles[id]]),leader:H.roles[leaderId],police,K:crimCount(n),hidden:ids.filter(id=>R(id).hide),picks:[]};H.phase='court';publishSnap()}
+  const intro=1300+open.length*650+800,T=H.cfg.tmr||0,Rn=H.round;
+  H.court={open:open.map(id=>[id,H.roles[id]]),leader:H.roles[leaderId],police,K:crimCount(n),hidden:ids.filter(id=>R(id).hide),picks:[],voted:[],ends:T?Date.now()+intro+T*1000:0};H.phase='court';publishSnap();
+  clearTimeout(H.timer);if(T)H.timer=setTimeout(()=>{if(H&&H.round===Rn)hostTimeUp()},intro+T*1000)}
+function hostTimeUp(){if(!H||H.phase!=='court')return;const c=H.court;if(c.picks.length>=c.K)return;
+  const cand=c.hidden.filter(t=>!c.picks.some(p=>p[0]===t));if(!cand.length)return;hostCatch(c.police,cand[Math.floor(Math.random()*cand.length)]);
+  if(H.court.picks.length<H.court.K){const Rn=H.round;H.timer=setTimeout(()=>{if(H&&H.round===Rn)hostTimeUp()},2800)}}
+function hostVote(id,t){const c=H.court;if(H.phase!=='court'||!c||c.picks.length>0||id===c.police||H.votes[id]||!t||t===id||!c.hidden.includes(t))return;H.votes[id]=t;c.voted.push(id);publishSnap()}
 function hostCatch(id,t){const c=H.court;if(H.phase!=='court'||id!==c.police||c.picks.length>=c.K||!t||!c.hidden.includes(t)||c.picks.some(p=>p[0]===t))return;
   const k=H.roles[t];c.picks.push([t,k,!!RK[k].crim]);publishSnap();
   if(c.picks.length>=c.K){const Rn=H.round;setTimeout(()=>{if(H&&H.round===Rn&&H.phase==='court')hostSettle()},3800)}}
 function hostSettle(){const c=H.court,ids=H.players.map(x=>x.id);const prevOrder=ids.slice().sort((a,b)=>(H.scores[b]||0)-(H.scores[a]||0)),prev={...H.scores};
   const share=500/c.K,caughtIds=c.picks.filter(p=>p[2]).map(p=>p[0]),gain={};
-  ids.forEach(id=>{const r=RK[H.roles[id]];let g=0;if(r.police)g=share*caughtIds.length;else if(r.crim)g=caughtIds.includes(id)?0:share;else g=r.p;gain[id]=g;H.scores[id]=(H.scores[id]||0)+g});
-  H.rounds++;H.res={roles:{...H.roles},gain,caught:caughtIds.length,prevOrder,prev};H.phase='res';publishSnap()}
+  ids.forEach(id=>{const r=RK[H.roles[id]];let g=0;if(r.police){g=share*caughtIds.length;addStat(H.stats,id,'pc',caughtIds.length)}else if(r.crim){g=caughtIds.includes(id)?0:share;if(!caughtIds.includes(id))addStat(H.stats,id,'esc',1)}else{g=r.p;addStat(H.stats,id,'luck',r.p)}
+    const vt=H.votes[id];if(vt&&RK[H.roles[vt]]&&RK[H.roles[vt]].crim){g+=200;addStat(H.stats,id,'vr',1)}
+    gain[id]=g;H.scores[id]=(H.scores[id]||0)+g});
+  clearTimeout(H.timer);H.rounds++;H.res={roles:{...H.roles},gain,caught:caughtIds.length,prevOrder,prev,votes:{...H.votes}};H.phase='res';publishSnap()}
 function hostFinish(){if(!H||H.phase!=='res')return;H.phase='final';publishSnap()}
-function hostNewGame(){if(!H)return;H.players.forEach(x=>H.scores[x.id]=0);H.rounds=0;H.deal=H.court=H.res=null;H.roles={};H.phase='lobby';publishSnap()}
+function hostNewGame(){if(!H)return;H.players.forEach(x=>H.scores[x.id]=0);H.stats={};H.cfg={len:st.len,tmr:st.tmr};H.rounds=0;H.deal=H.court=H.res=null;H.roles={};H.phase='lobby';publishSnap()}
 
 /* ---- online UI wiring ---- */
 if(HAS_NET){$('modes').hidden=false}
@@ -1058,6 +1194,25 @@ $('l-start').onclick=()=>{sfx.tap();hostStart()};
 $('l-leave').onclick=()=>{sfx.tap();leaveRoom(false)};$('f-leave').onclick=()=>{sfx.tap();leaveRoom(false)};$('lostLeave').onclick=()=>leaveRoom(true);
 addEventListener('pagehide',()=>{if(ON.active&&!ON.isHost)try{send({t:'bye'})}catch(e){}});
 
+/* ---- quick reactions ---- */
+const RX=['আমি না!','ও-ই চোর!','হা হা হা!','সত্যি বলছি!','ধরো ওকে!','জলদি করো!'];
+$('rbar').innerHTML=RX.map((t,i)=>`<button data-rx="${i}">${t}</button>`).join('');
+$('rbar').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b||!ON.client)return;const now=Date.now();if(now-(ON.lastRx||0)<1200)return;ON.lastRx=now;pub('r',{id:ON.me.id,i:+b.dataset.rx},false)});
+function showBubble(id,i){const box=$('bubbles');if(box.children.length>8)box.firstChild.remove();const b=document.createElement('div');b.className='bub';b.style.left=(6+Math.random()*48)+'%';
+  b.innerHTML=faceOn(id)+`<span></span>`;b.lastChild.textContent=RX[i];box.appendChild(b);tone(700+Math.random()*300,0,.08,'sine',.07);setTimeout(()=>b.remove(),3300)}
+function setBar(id){const on=!!(ON&&ON.active)&&id!=='s-setup';$('rbar').hidden=!on;document.body.classList.toggle('hasbar',on)}
+/* ---- share the room ---- */
+const SITE='https://bayajidalbanna.github.io/chor-police/';
+function shareText(){return `চোর পুলিশ খেলবে? আমার রুমে এসো!\nরুম কোড: ${ON.room}\n${SITE}?room=${ON.room}`}
+function copyText(t,msg){let ok=false;try{if(window.CPApp&&CPApp.copy){CPApp.copy(t);ok=true}}catch(e){}
+  if(ok){toast(msg);return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(msg)).catch(()=>toast('রুম কোড: '+ON.room));return}toast('রুম কোড: '+ON.room)}
+$('l-share').onclick=async()=>{sfx.tap();const t=shareText();try{if(window.CPApp&&CPApp.share){CPApp.share(t);return}}catch(e){}
+  if(navigator.share){try{await navigator.share({title:'চোর পুলিশ',text:t});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(t,'লিংক কপি হয়েছে — বন্ধুদের পাঠাও')};
+$('l-copy').onclick=()=>{sfx.tap();copyText(ON.room,'রুম কোড কপি হয়েছে')};
+(function(){let r='';try{r=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}catch(e){}
+  if(HAS_NET&&/^[EHM]\d{4}$/.test(r)){document.querySelector('.mode[data-m="online"]').click();$('o-code').value=r;const v=$('o-invite');v.hidden=false;v.textContent=`বন্ধু তোমাকে রুম ${r}-এ ডেকেছে! নাম লিখে "রুমে ঢোকো" চাপো।`}})();
+
+
 let lastBack=0;
 window.appBack=()=>{
   if($('camv').classList.contains('on')){closeCam();return true}
@@ -1071,7 +1226,7 @@ window.appBack=()=>{
   lastBack=now;const t=$('toast');t.textContent='রাউন্ড বাতিল করতে আবার Back চাপো';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400);return true;
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('camv').classList.contains('on'))closeCam()});
-drawSnd();drawPlayers();drawLive();
+drawSnd();drawPlayers();drawLive();drawCfg();
 }
 </script>
 </body>
