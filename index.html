@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>চোর পুলিশ</title>
-<meta name="theme-color" content="#7a1022">
+<meta name="theme-color" content="#3d0812">
 <meta name="description" content="চোর পুলিশ — বাংলা চিট খেলা। এক ফোনে বা অনলাইনে বন্ধুদের সাথে খেলো।">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -32,37 +32,22 @@ button.gold{background:linear-gradient(180deg,#f6d566,#e8b923 55%,#c99a12);color
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <style>
-header{position:relative;background:radial-gradient(120% 90% at 50% 0,#9a1830,var(--m) 60%,#5c0b19);color:#fff;padding:20px max(5vw,16px) 0;text-align:center;overflow:hidden}
-header h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.05;font-weight:800;text-wrap:balance;text-shadow:0 3px 0 #4a0812;background:linear-gradient(180deg,#fff 40%,#f6d566);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:4px 0 4px;opacity:.9;font-size:16px}
-.snd{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:none;display:grid;place-items:center;z-index:2}
 .snd svg{width:22px;height:22px}.snd.off .wave{display:none}.snd:not(.off) .x{display:none}
-.chits{position:relative;display:block;width:min(460px,100%);height:auto;margin:0 auto -4px;z-index:1}
+.chits{position:relative;display:block;width:min(340px,86%);height:auto;margin:0 auto -6px;z-index:1}
 .chits .c{transform-box:fill-box;transform-origin:50% 100%;animation:fan 4.5s ease-in-out infinite}
 .chits .c2{animation-delay:.35s}.chits .c3{animation-delay:.7s}
 @keyframes fan{0%,78%,100%{translate:0 0}86%{translate:0 -10px}}
 .chits .glint{animation:glint 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes glint{0%,60%,100%{opacity:0;scale:.3}70%{opacity:1;scale:1}}
-.dust{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#f6d566;box-shadow:0 0 6px #f6d566;opacity:0;animation:dust linear infinite}
-@keyframes dust{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-220px) translateX(20px)}}
-.nakshi{height:16px;background:#4a0812 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M20 2l6 6-6 6-6-6z' fill='%23e8b923'/%3E%3Cpath d='M20 5l3 3-3 3-3-3z' fill='%237a1022'/%3E%3Ccircle cx='4' cy='8' r='2' fill='%23e8b923'/%3E%3Ccircle cx='36' cy='8' r='2' fill='%23e8b923'/%3E%3Cpath d='M8 8h4M28 8h4' stroke='%23e8b923' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center;box-shadow:0 6px 14px -8px rgba(60,0,10,.6)}
+.dust{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#f6d566;box-shadow:0 0 8px #f6d566;opacity:0;animation:dust linear infinite;pointer-events:none}
+@keyframes dust{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-320px) translateX(24px)}}
 </style>
-<header id="hdr">
-  <button class="snd" id="sndBtn" aria-label="শব্দ চালু/বন্ধ"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="wave" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
-  <h1>চোর পুলিশ</h1>
-  <p>চিট খোলো, রাজসভা বসাও, চোর ধরো!</p>
-  <svg class="chits" viewBox="0 0 460 150" aria-hidden="true">
-    <ellipse cx="230" cy="150" rx="210" ry="14" fill="#4a0812"/>
-    <g class="c"><g transform="rotate(-12 120 120)"><rect x="60" y="34" width="120" height="110" rx="6" fill="#fff"/><path d="M60 34h120v18H60z" fill="#f1e2e4"/><path d="M60 52h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
-      <path d="M88 118 l6-36 18 18 8-26 8 26 18-18 6 36z" fill="#e8b923"/><path d="M88 118 l6-36 18 18 8-26 4 12 -6 30z" fill="#f6d566"/><rect x="88" y="118" width="64" height="9" rx="2" fill="#c99a12"/><circle cx="120" cy="108" r="4" fill="#7a1022"/>
-      <path class="glint" d="M150 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></g></g>
-    <g class="c c2"><rect x="170" y="22" width="120" height="118" rx="6" fill="#fff"/><path d="M170 22h120v18H170z" fill="#f1e2e4"/><path d="M170 40h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
-      <path d="M196 98 q34-40 68 0z" fill="#1f5fbf"/><path d="M196 98 q20-26 40-30 q-16 10 -18 30z" fill="#4a86e0"/><rect x="190" y="96" width="80" height="12" rx="5" fill="#123d7c"/><circle cx="230" cy="80" r="7" fill="#e8b923"/></g>
-    <g class="c c3"><g transform="rotate(12 340 120)"><rect x="280" y="34" width="120" height="110" rx="6" fill="#fff"/><path d="M280 34h120v18H280z" fill="#f1e2e4"/><path d="M280 52h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
-      <path d="M300 86 q40-16 80 0 v16 q-40 14 -80 0z" fill="#22070c"/><ellipse cx="322" cy="94" rx="9" ry="6" fill="#fff"/><ellipse cx="358" cy="94" rx="9" ry="6" fill="#fff"/><circle cx="324" cy="94" r="3" fill="#22070c"/><circle cx="360" cy="94" r="3" fill="#22070c"/></g></g>
-  </svg>
+<header id="hdr" class="hud">
+  <button class="hbtn" id="backBtn" aria-label="পেছনে যাও"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <b class="htitle" id="hudTitle"></b>
+  <span class="hpill" id="hudPill" hidden></span>
+  <button class="hbtn snd" id="sndBtn" aria-label="শব্দ চালু/বন্ধ"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path class="wave" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 </header>
-<div class="nakshi" aria-hidden="true"></div>
 
 <style>
 #curtain{position:fixed;inset:0;z-index:40;pointer-events:none;display:none}
@@ -177,15 +162,78 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
 <div class="bubbles" id="bubbles" aria-live="polite"></div>
 <div class="tst" id="tst" role="status"></div>
 <div class="lostv" id="lostv" hidden><div><b>হোস্টের সংযোগ নেই</b><p>অপেক্ষা করো — হোস্ট ফিরে এলে খেলা চলবে।</p><button class="ghost" id="lostLeave">রুম ছেড়ে দাও</button></div></div>
-<div id="curtain" aria-hidden="true"><i></i><i></i><b></b></div>
-<main id="main">
-<section class="scr on" id="s-setup">
-  <div class="modes" id="modes" hidden><button class="mode on" data-m="local"><b>এক ফোনে</b><small>ফোন হাতে হাতে ঘুরবে</small></button><button class="mode" data-m="online"><b>অনলাইন</b><small>সবাই নিজের ফোনে</small></button></div>
-  <div class="panel" id="cfgPanel"><h2>ম্যাচ সেটিং</h2>
+<div class="modal" id="mChits" hidden><div class="mbox" role="dialog" aria-label="চিট"><div class="mhead"><b>চিটের তালিকা</b><button class="mx ghost" data-close aria-label="বন্ধ করো">×</button></div><div class="mbody" id="mChitsBody">
+  <div class="panel"><h2>এই খেলার চিট</h2><div class="mgrid" id="roleTags"></div><p class="hint" id="roleHint"></p></div>
+  <div class="panel" id="customPanel">
+    <div class="meta"><h2>নিজের চিট বানাও</h2><span class="hint" id="cuCount"></span></div>
+    <p class="hint" style="margin:0 0 10px">১০ জনের বেশি খেললে প্রত্যেক বাড়তি খেলোয়াড়ের জন্য একটা নতুন চিট লাগবে। নাম, পয়েন্ট আর ধরন নিজেই ঠিক করো।</p>
+    <div class="culist" id="culist"></div>
+    <button class="ghost" id="cuAdd" style="width:100%;margin-top:10px">+ নতুন চিট বানাও</button>
+    <p class="cuneed" id="cuNeed" hidden></p>
+  </div>
+</div></div></div>
+<div class="modal" id="mCfg" hidden><div class="mbox" role="dialog" aria-label="ম্যাচ সেটিং"><div class="mhead"><b>ম্যাচ সেটিং</b><button class="mx ghost" data-close aria-label="বন্ধ করো">×</button></div><div class="mbody">
+  <div class="panel" id="cfgPanel">
     <div class="cfgl">ম্যাচ কতক্ষণ চলবে</div><div class="chips" id="cfgLen"></div>
     <div class="cfgl">পুলিশ কত সময় পাবে</div><div class="chips" id="cfgTmr"></div>
     <p class="hint" id="cfgHint"></p></div>
-  <div id="onlinePanel" hidden>
+</div></div></div>
+<div class="modal" id="mRules" hidden><div class="mbox" role="dialog" aria-label="নিয়ম"><div class="mhead"><b>কীভাবে খেলবে</b><button class="mx ghost" data-close aria-label="বন্ধ করো">×</button></div><div class="mbody">
+  <div class="panel rules"><ol>
+        <li>ফোনটা একে একে সবার হাতে দাও। প্রত্যেকে গোপনে নিজের চিট খুলে দেখবে।</li>
+        <li>রাজসভায় যাদের চিট "লুকানো" নয়, তাদের পরিচয় সবার সামনে প্রকাশ হবে — পুলিশও।</li>
+        <li>দারগা, অসি, চোর, ডাকাত — এরা লুকানো। এদের মধ্যেই অপরাধী আছে।</li>
+        <li>সবচেয়ে বড় পদের জন (রাজা, মন্ত্রী বা হাকিম) হুকুম দেবেন: "পুলিশ, চোর ধরো!"</li>
+        <li>পুলিশ লুকানোদের জেরা করবে। যতজন অপরাধী, পুলিশ ততবার কাউকে ধরতে পারবে।</li>
+        <li>অপরাধী ধরা পড়লে সে শূন্য পায়, পুলিশ পয়েন্ট পায়। ধরতে না পারলে পুলিশের পয়েন্ট চলে যায় অপরাধীর কাছে!</li>
+        <li>বাকিরা নিজের চিটের পয়েন্ট পায়। শেষে সবচেয়ে বেশি পয়েন্ট যার, সে-ই বিজয়ী।</li>
+      </ol><p class="hint">অনলাইনে সবাই একসাথে দরবার থেকে চিট তোলে, আর পুলিশ ধরার আগে বাকিরা গোপনে ভোট দেয়।</p></div>
+</div></div></div>
+<div id="curtain" aria-hidden="true"><i></i><i></i><b></b></div>
+<main id="main">
+<section class="scr on" id="s-menu">
+  <div class="hero" id="hero">
+    <svg class="chits" viewBox="0 0 460 150" aria-hidden="true">
+    <ellipse cx="230" cy="150" rx="210" ry="14" fill="#4a0812"/>
+    <g class="c"><g transform="rotate(-12 120 120)"><rect x="60" y="34" width="120" height="110" rx="6" fill="#fff"/><path d="M60 34h120v18H60z" fill="#f1e2e4"/><path d="M60 52h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
+      <path d="M88 118 l6-36 18 18 8-26 8 26 18-18 6 36z" fill="#e8b923"/><path d="M88 118 l6-36 18 18 8-26 4 12 -6 30z" fill="#f6d566"/><rect x="88" y="118" width="64" height="9" rx="2" fill="#c99a12"/><circle cx="120" cy="108" r="4" fill="#7a1022"/>
+      <path class="glint" d="M150 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></g></g>
+    <g class="c c2"><rect x="170" y="22" width="120" height="118" rx="6" fill="#fff"/><path d="M170 22h120v18H170z" fill="#f1e2e4"/><path d="M170 40h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
+      <path d="M196 98 q34-40 68 0z" fill="#1f5fbf"/><path d="M196 98 q20-26 40-30 q-16 10 -18 30z" fill="#4a86e0"/><rect x="190" y="96" width="80" height="12" rx="5" fill="#123d7c"/><circle cx="230" cy="80" r="7" fill="#e8b923"/></g>
+    <g class="c c3"><g transform="rotate(12 340 120)"><rect x="280" y="34" width="120" height="110" rx="6" fill="#fff"/><path d="M280 34h120v18H280z" fill="#f1e2e4"/><path d="M280 52h120" stroke="#d9bfc3" stroke-dasharray="4 4"/>
+      <path d="M300 86 q40-16 80 0 v16 q-40 14 -80 0z" fill="#22070c"/><ellipse cx="322" cy="94" rx="9" ry="6" fill="#fff"/><ellipse cx="358" cy="94" rx="9" ry="6" fill="#fff"/><circle cx="324" cy="94" r="3" fill="#22070c"/><circle cx="360" cy="94" r="3" fill="#22070c"/></g></g>
+  </svg>
+    <h1 class="logo"><span class="l1">চোর</span><span class="l2">পুলিশ</span></h1>
+    <p class="tag">চিট খোলো · দরবার বসাও · চোর ধরো!</p>
+  </div>
+  <div class="menu">
+    <button class="mbtn gold" id="mLocal"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="22" height="28" rx="3" fill="#fff8e6" transform="rotate(-12 18 24)"/><rect x="18" y="8" width="22" height="28" rx="3" fill="#fff" transform="rotate(10 29 22)"/><path d="M24 17l3 6 6 .5-4.5 4 1.5 6-6-3.5-6 3.5 1.5-6-4.5-4 6-.5z" fill="#e8b923" transform="rotate(10 29 22)"/></svg></span><span>এক ফোনে খেলো<small>ফোন হাতে হাতে ঘুরবে · ৪–২০ জন</small></span></button>
+    <button class="mbtn red" id="mOnline"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><path d="M8 20a23 23 0 0132 0"/><path d="M14 27a14 14 0 0120 0"/><path d="M20 34a5 5 0 018 0"/><circle cx="24" cy="39" r="2.6" fill="#fff" stroke="none"/></svg></span><span>অনলাইনে খেলো<small>সবাই নিজের ফোনে, রুম কোড দিয়ে</small></span></button>
+    <div class="mrow"><button class="mbtn sm" id="mCfgBtn"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#f2c230"/><circle cx="24" cy="24" r="7" fill="#6b0e1e"/></svg></span>সেটিং</button><button class="mbtn sm" id="mRulesBtn"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10q9-4 18 1v29q-9-5-18-1z" fill="#fff8e6"/><path d="M42 10q-9-4-18 1v29q9-5 18-1z" fill="#f3e1b8"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#c99a12" stroke-width="2.5" stroke-linecap="round"/></svg></span>নিয়ম</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-setup">
+  <div class="ribbon"><span>খেলোয়াড় বাছাই</span></div>
+  <div class="panel">
+    <div class="meta"><h2>কারা খেলবে?</h2><span class="cnt" id="pCount"></span></div>
+    <div class="plist" id="plist"></div>
+    <button class="ghost addslot" id="addP">+ খেলোয়াড় যোগ করো</button>
+    <p class="hint">ছবিতে টোকা দিয়ে নিজের ছবি তোলো। নতুন খেলায় ছবি মুছে যাবে।</p>
+  </div>
+  <div class="tiles">
+    <button class="tile" id="tChits"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="3" fill="#fff8e6" transform="rotate(-8 24 24)"/><path d="M12 19h24M12 25h24M12 31h16" stroke="#9db4e0" stroke-width="2" transform="rotate(-8 24 24)"/><circle cx="34" cy="34" r="8" fill="#b3122d"/><path d="M34 29.5l1.4 2.9 3.1.3-2.3 2 .7 3-2.9-1.6-2.9 1.6.7-3-2.3-2 3.1-.3z" fill="#f2c230"/></svg></span><b>চিট</b><small id="chitInfo"></small></button>
+    <button class="tile" id="tCfg"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#f2c230"/><circle cx="24" cy="24" r="7" fill="#6b0e1e"/></svg></span><b>ম্যাচ</b><small id="cfgInfo"></small></button>
+    <button class="tile" id="tRules"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10q9-4 18 1v29q-9-5-18-1z" fill="#fff8e6"/><path d="M42 10q-9-4-18 1v29q9-5 18-1z" fill="#f3e1b8"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#c99a12" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>নিয়ম</b><small>কীভাবে খেলবে</small></button>
+  </div>
+  <div class="panel" id="live" style="display:none"><div class="meta"><h2>চলতি পয়েন্ট</h2><span class="hint" id="liveN"></span></div><table class="score" id="liveScore"></table><button class="finish" id="finish2">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button></div>
+  <div class="cta"><button class="go gold big" id="start">চিট বিলি করো</button></div>
+</section>
+
+<section class="scr" id="s-online">
+  <div class="ribbon"><span>অনলাইন খেলা</span></div>
+  <div class="modes" id="modes" hidden style="display:none"></div>
+  <div id="onlinePanel">
     <div class="panel"><h2>তোমার পরিচয়</h2>
       <div class="prow" id="o-me"><button class="avb" data-pic="-1" aria-label="তোমার ছবি"></button><input id="o-name" maxlength="20" placeholder="তোমার নাম লেখো" aria-label="তোমার নাম"></div>
       <p class="hint">গোল ছবিতে টোকা দিয়ে নিজের ছবি তোলো — সবাই দেখতে পাবে।</p></div>
@@ -194,41 +242,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
     <p class="oerr" id="o-err" role="alert"></p>
     <p class="hint" style="text-align:center">অনলাইনে খেলতে ইন্টারনেট লাগবে। সবাই একই রুমে ঢুকলে খেলা শুরু হবে।</p>
   </div>
-  <div id="localPanel">
-  <div class="panel">
-    <h2>খেলোয়াড় (৪–২০ জন)</h2>
-    <div class="plist" id="plist"></div>
-    <button class="ghost" id="addP" style="margin-top:10px;width:100%">+ খেলোয়াড় যোগ করো</button>
-    <p class="hint">গোল ছবিতে টোকা দিয়ে প্রত্যেকে নিজের ছবি তুলে নাও। নতুন খেলা শুরু করলে ছবি মুছে যাবে।</p>
-  </div>
-  <div class="panel">
-    <h2>এই খেলার চিট</h2>
-    <div class="mgrid" id="roleTags"></div>
-    <p class="hint" id="roleHint"></p>
-  </div>
-  <div class="panel" id="customPanel">
-    <div class="meta"><h2>নিজের চিট বানাও</h2><span class="hint" id="cuCount"></span></div>
-    <p class="hint" style="margin:0 0 10px">১০ জনের বেশি খেললে প্রত্যেক বাড়তি খেলোয়াড়ের জন্য একটা নতুন চিট লাগবে। নাম, পয়েন্ট আর ধরন নিজেই ঠিক করো।</p>
-    <div class="culist" id="culist"></div>
-    <button class="ghost" id="cuAdd" style="width:100%;margin-top:10px">+ নতুন চিট বানাও</button>
-    <p class="cuneed" id="cuNeed" hidden></p>
-  </div>
-  <div class="panel" id="live" style="display:none"><div class="meta"><h2>চলতি পয়েন্ট</h2><span class="hint" id="liveN"></span></div><table class="score" id="liveScore"></table><button class="finish" id="finish2">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button></div>
-  <button class="go gold" id="start">চিট বিলি করো</button>
-  <div class="panel" style="margin-top:14px">
-    <details class="rules"><summary>কীভাবে খেলবে?</summary>
-      <ol>
-        <li>ফোনটা একে একে সবার হাতে দাও। প্রত্যেকে গোপনে নিজের চিট খুলে দেখবে।</li>
-        <li>রাজসভায় যাদের চিট "লুকানো" নয়, তাদের পরিচয় সবার সামনে প্রকাশ হবে — পুলিশও।</li>
-        <li>দারগা, অসি, চোর, ডাকাত — এরা লুকানো। এদের মধ্যেই অপরাধী আছে।</li>
-        <li>সবচেয়ে বড় পদের জন (রাজা, মন্ত্রী বা হাকিম) হুকুম দেবেন: "পুলিশ, চোর ধরো!"</li>
-        <li>পুলিশ লুকানোদের জেরা করবে। যতজন অপরাধী, পুলিশ ততবার কাউকে ধরতে পারবে।</li>
-        <li>অপরাধী ধরা পড়লে সে শূন্য পায়, পুলিশ পয়েন্ট পায়। ধরতে না পারলে পুলিশের পয়েন্ট চলে যায় অপরাধীর কাছে!</li>
-        <li>বাকিরা নিজের চিটের পয়েন্ট পায়। শেষে সবচেয়ে বেশি পয়েন্ট যার, সে-ই বিজয়ী।</li>
-      </ol>
-    </details>
-  </div>
-  </div>
+  <div class="tiles two"><button class="tile" id="tCfg2"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#f2c230"/><circle cx="24" cy="24" r="7" fill="#6b0e1e"/></svg></span><b>ম্যাচ সেটিং</b><small id="cfgInfo2"></small></button><button class="tile" id="tRules2"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10q9-4 18 1v29q-9-5-18-1z" fill="#fff8e6"/><path d="M42 10q-9-4-18 1v29q9-5 18-1z" fill="#f3e1b8"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#c99a12" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>নিয়ম</b><small>কীভাবে খেলবে</small></button></div>
 </section>
 
 <section class="scr" id="s-lobby">
@@ -236,7 +250,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
     <div class="hint">রুম কোড</div>
     <div class="rcode" id="l-code"></div>
     <p class="hint" id="l-tip">বন্ধুদের এই কোড বা লিংক পাঠাও — তারা নিজের ফোন থেকে রুমে ঢুকবে।</p>
-    <div class="shr"><button class="gold" id="l-share">লিংক শেয়ার করো</button><button class="ghost" id="l-copy">কোড কপি</button></div>
+    <div class="shr"><button class="gold" id="l-share">লিংক শেয়ার</button><button class="ghost" id="l-copy">কোড কপি</button></div>
     <p class="hint" id="l-cfg"></p>
   </div>
   <div class="panel"><div class="meta"><h2>খেলোয়াড়</h2><span class="hint" id="l-count"></span></div><div class="lplist" id="l-list"></div></div>
@@ -521,6 +535,108 @@ body.hasbar main{padding-bottom:96px}
 <style>#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#22070c;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;font-size:16px;width:max-content;max-width:90vw;text-align:center;z-index:80}#toast.on{opacity:1;transform:translate(-50%,0)}</style>
 <div id="toast"></div>
 
+<style id="game-theme">
+/* GAME THEME: a royal-court mobile game, not a web page */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#22050c;--card:#fff4dc;--ink:#2b140a;--mute:#7b5c44;--line:#e7cf9f;--m:#8d1428;--md:#5c0b19;--gold:#f2c230;--dot:transparent}
+html{background:#1c0409}
+body{background:transparent;padding-top:calc(60px + env(safe-area-inset-top));min-height:100dvh;font-family:"Hind Siliguri",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% -5%,rgba(220,60,84,.5),transparent 60%),radial-gradient(90% 50% at 50% 105%,rgba(242,194,48,.2),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 2L54 28 28 54 2 28z' fill='none' stroke='%23f2c230' stroke-opacity='.09' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='28' r='3' fill='%23f2c230' fill-opacity='.12'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23f2c230' fill-opacity='.1'/%3E%3C/svg%3E") 0 0/56px 56px,linear-gradient(#3d0a16,#1c0409 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.65)}
+main{padding:14px 14px 40px}
+.scr.on{animation:scrIn .45s cubic-bezier(.2,1.25,.35,1)}
+@keyframes scrIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+/* HUD */
+.hud{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;display:flex;align-items:center;gap:8px;background:linear-gradient(#6b0e1e,#3d0812);box-shadow:0 3px 0 #f2c230,0 4px 0 #8a5f00,0 10px 20px rgba(0,0,0,.55)}
+.hbtn{flex:none;width:46px;height:46px;min-height:46px;padding:0;border-radius:14px;background:linear-gradient(#b51d36,#6b0e1e);box-shadow:0 4px 0 #2a0508,inset 0 2px 0 rgba(255,255,255,.25);display:grid;place-items:center}
+.hbtn svg{width:24px;height:24px}
+.htitle{flex:1;font:800 21px/1.1 "Baloo Da 2",sans-serif;color:#fff;text-shadow:0 2px 0 #2a0508;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{flex:none;font:800 14px "Baloo Da 2",sans-serif;color:#3a2300;background:linear-gradient(#ffe27a,#f2c230);padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #8a5f00;white-space:nowrap}
+body[data-scr="s-menu"] .hud{background:transparent;box-shadow:none}
+body[data-scr="s-menu"] #backBtn,body[data-scr="s-menu"] .htitle{visibility:hidden}
+.netpill{top:calc(68px + env(safe-area-inset-top))}
+/* MENU */
+[hidden]{display:none!important}
+#s-menu.on{display:flex}
+#s-menu{min-height:calc(100dvh - 120px);flex-direction:column;justify-content:center;gap:18px;padding-bottom:10px}
+.hero{position:relative;text-align:center;padding-top:4px}
+.logo{margin:4px 0 0;font:800 clamp(66px,21vw,104px)/.9 "Baloo Da 2",sans-serif;letter-spacing:.01em}
+.logo span{display:block;-webkit-text-stroke:4px #4a0812;paint-order:stroke fill;text-shadow:0 5px 0 #4a0812,0 9px 0 #22050c,0 16px 30px rgba(0,0,0,.6)}
+.logo .l1{color:#ffd84a;transform:rotate(-5deg) translateX(-8%);animation:logoIn .7s cubic-bezier(.3,1.7,.5,1) both}
+.logo .l2{color:#fff;font-size:.84em;transform:rotate(3deg) translateX(9%);animation:logoIn .7s .15s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes logoIn{from{opacity:0;scale:2.4}}
+.tag{margin:12px 0 0;color:#f6d9a8;font-weight:600;font-size:16px}
+.menu{display:grid;gap:16px;padding:0 4px}
+.mbtn{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;padding:10px 16px;font-size:24px;line-height:1.15;border-radius:22px}
+.mbtn small{display:block;font:600 14px/1.3 "Hind Siliguri",sans-serif;opacity:.9;margin-top:2px;text-shadow:none}
+.mbtn .mi{width:56px;height:56px;border-radius:16px;background:rgba(0,0,0,.16);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);display:grid;place-items:center;flex:none}
+.mbtn .mi svg{width:40px;height:40px}
+.mbtn.red{background:linear-gradient(#e0334d,#8d1428);color:#fff;box-shadow:0 6px 0 #3d0812,0 10px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.3)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mbtn.sm{min-height:64px;font-size:20px;justify-content:center;gap:8px;background:linear-gradient(#fffaf0,#f1dcae);color:#5c0b19;box-shadow:0 6px 0 #a87d2c,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 #fff}
+.mbtn.sm .mi{width:40px;height:40px;background:#6b0e1e}.mbtn.sm .mi svg{width:28px;height:28px}
+/* BUTTONS */
+button{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25)}
+button:not(:disabled):active{transform:translateY(4px)}
+button.gold{background:linear-gradient(#ffe27a,#f2c230 45%,#d39b0c);color:#3a2300;box-shadow:0 5px 0 #8a5f00,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.65)}
+button.ghost{background:linear-gradient(#fffaf0,#f1e1bd);color:#5c0b19;border:2px solid #d9b56a;box-shadow:0 4px 0 #b88d3a}
+.go{min-height:62px;font-size:23px;border-radius:20px}
+.go:not(.gold):not(.ghost),.finish{background:linear-gradient(#d82e47,#8d1428);color:#fff;box-shadow:0 5px 0 #3d0812,0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+.go.big{min-height:68px;font-size:27px}
+.go.gold:not(:disabled){animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 5px 0 #8a5f00,0 0 0 7px rgba(242,194,48,.28),0 9px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.65)}}
+button:disabled{opacity:.55;filter:saturate(.5)}
+/* PANELS */
+.panel{position:relative;background:linear-gradient(#fff9ea,#f6e5bf);border:3px solid #d4a52a;border-radius:24px;box-shadow:0 0 0 3px #5c0b19,0 8px 0 #2a0508,0 16px 26px rgba(0,0,0,.45),inset 0 2px 0 #fff;padding:18px 16px;margin:6px 3px 22px}
+.panel h2{font:800 22px/1.2 "Baloo Da 2",sans-serif;color:#6b0e1e}
+.panel .hint{color:#7b5c44}
+.ribbon{position:relative;z-index:0;display:block;margin:6px auto 22px;width:max-content;max-width:86%;padding:9px 30px 7px;background:linear-gradient(#d22a43,#8d1428);color:#fff;font:800 24px/1.15 "Baloo Da 2",sans-serif;text-shadow:0 2px 0 #3d0812;border-radius:12px;box-shadow:0 0 0 3px #f2c230,0 5px 0 3px #4a0812;text-align:center}
+.ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;top:12px;width:30px;height:100%;background:#6b0e1e;box-shadow:0 3px 0 #2a0508}
+.ribbon::before{left:-22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+.ribbon::after{right:-22px;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+.meta .cnt{font:800 15px "Baloo Da 2",sans-serif;color:#3a2300;background:linear-gradient(#ffe27a,#f2c230);padding:2px 12px;border-radius:999px;box-shadow:0 2px 0 #8a5f00}
+/* PLAYER SLOTS */
+#plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#plist .prow{position:relative;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 8px;border-radius:20px;background:linear-gradient(#fffdf6,#f2deb4);border:2px solid #e0bd70;box-shadow:0 4px 0 #c19a4e}
+#plist .prow .avb,#plist .prow .avb .face{width:58px;height:58px;min-height:58px}
+#plist .prow .avb .face{font-size:25px;box-shadow:0 0 0 3px #f2c230,0 4px 0 #8a5f00!important}
+#plist .prow input{width:100%;text-align:center;font:800 16px "Baloo Da 2",sans-serif;padding:6px 8px;min-height:42px;border-radius:12px;background:#fff;border:2px solid #ecd6a4}
+#plist .prow button[data-del]{position:absolute;top:6px;right:6px;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;font-size:18px;line-height:1;background:#fff;border:2px solid #e0bd70;box-shadow:0 2px 0 #c19a4e;color:#8d1428}
+.addslot{width:100%;margin-top:12px;min-height:54px;border-style:dashed!important;font-size:19px}
+/* TILES */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 3px 22px}
+.tiles.two{grid-template-columns:1fr 1fr}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:104px;padding:10px 6px;border-radius:20px;background:linear-gradient(#b51d36,#6b0e1e);color:#fff;box-shadow:0 0 0 2px #f2c230,0 6px 0 #2a0508,0 10px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.25)}
+.tile .ti svg{width:38px;height:38px;display:block}
+.tile b{font-size:18px;line-height:1.1}
+.tile small{font:600 12px/1.3 "Hind Siliguri",sans-serif;color:#ffe2b0;text-align:center;text-shadow:none}
+.tile.warn{animation:warn 1s ease-in-out infinite}
+@keyframes warn{50%{box-shadow:0 0 0 3px #ff6b81,0 6px 0 #2a0508,0 0 22px rgba(255,80,110,.7)}}
+.cta{position:sticky;bottom:0;z-index:5;margin:0 -14px;padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(28,4,9,0),rgba(28,4,9,.92) 40%)}
+/* MODALS */
+.modal{position:fixed;inset:0;z-index:48;background:rgba(14,2,5,.74);display:flex;align-items:flex-end;justify-content:center;padding:calc(70px + env(safe-area-inset-top)) 8px 0;animation:in .2s}
+.modal[hidden]{display:none}
+.mbox{width:min(540px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#fff8e6,#f3e1b8);border:3px solid #d4a52a;border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 0 0 3px #5c0b19,0 -10px 30px rgba(0,0,0,.5);animation:sheetUp .38s cubic-bezier(.2,1.2,.4,1)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 8px 20px;font:800 23px "Baloo Da 2",sans-serif;color:#6b0e1e}
+.mx{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%!important;font-size:26px;line-height:1}
+.mbody{overflow:auto;padding:4px 12px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.mbody .panel{box-shadow:0 4px 0 #c19a4e;border:2px solid #e0bd70;margin:6px 0 16px;background:#fffdf6}
+.rules ol{margin:0;padding-left:1.3em;color:#2b140a}.rules li{margin-bottom:8px}
+/* TEXT ON THE COURT BACKGROUND */
+.caller,.pass{color:#fff}
+.caller .who,.pass .who{color:#ffd84a!important;text-shadow:0 3px 0 #4a0812}
+.caller .hint,.dsub{color:#f6d9a8}
+.scr>.hint,.owait,#l-wait,#f-sub,#onlinePanel>.hint{color:#f6d9a8!important}
+.oerr{color:#ff9aab}
+.picked .face{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.res{box-shadow:0 0 0 3px #f2c230,0 8px 0 #2a0508,0 16px 26px rgba(0,0,0,.45)}
+.champ{box-shadow:0 0 0 3px #f2c230,0 8px 0 #2a0508}
+.seat{box-shadow:0 0 0 2px #d4a52a,0 5px 0 #2a0508}
+.order{box-shadow:0 6px 0 #2a0508}
+.floor{box-shadow:inset 0 0 0 6px #4a0812,inset 0 0 0 9px #f2c230,inset 0 0 50px rgba(0,0,0,.55),0 8px 0 #2a0508}
+.lob .rcode{color:#8d1428;text-shadow:0 3px 0 #f2c230}
+.award{box-shadow:0 0 0 2px #d4a52a,0 5px 0 #2a0508}
+.score tr{background:transparent}
+</style>
 <script src="mqtt.min.js"></script>
 <script>
 {
@@ -617,7 +733,7 @@ function fireworks(n){for(let k=0;k<n;k++)later(()=>{const x=innerWidth*(.2+Math
 /* ---------- ripple ---------- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('file')||b.classList.contains('avb')||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));try{setBar(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));try{setBar(id)}catch(e){}try{setHud(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 const CUC=['#0f766e','#9d174d','#7c3aed','#b45309','#1d4ed8','#be123c','#15803d','#a16207','#0369a1','#6d28d9'];
 const MAXP=20,MAXC=10;
 const RK=Object.fromEntries(ROLES.map(r=>[r.k,r]));
@@ -646,6 +762,7 @@ function drawRoles(skipCu){
   $('roleHint').textContent=need?`${bn(n)} জনের জন্য আরও ${bn(need)}টা চিট লাগবে — নিচে "নিজের চিট বানাও" থেকে বানাও।`:`${bn(n)} জনের খেলায় ${bn(h)} জন লুকানো, তাদের মধ্যে ${bn(k)} জন অপরাধী। পুলিশ পাবে ${bn(k)}টা সুযোগ, প্রতি অপরাধী ধরলে +${bn(shareOf(k))}।`;
   $('start').disabled=need>0;$('start').textContent=need?`আরও ${bn(need)}টা চিট বানাও`:'চিট বিলি করো';
   if(!skipCu)drawCustom();else{const nd=$('cuNeed');nd.hidden=!need;nd.textContent=need?`${bn(n)} জন খেলবে — আরও ${bn(need)}টা চিট বানাতে হবে।`:''}
+  $('chitInfo').textContent=need?`আরও ${bn(need)}টা লাগবে!`:`${bn(rolesFor(n).length)}টা চিট${(st.custom||[]).length?' · '+bn(st.custom.length)+' নিজের':''}`;$('tChits').classList.toggle('warn',need>0);$('pCount').textContent=`${bn(n)} জন`;
 }
 
 function drawCustom(){
@@ -743,6 +860,7 @@ function cfgText(c){const L=(LENS.find(x=>x[0]===c.len)||LENS[1])[1],T=c.tmr?`�
 function drawCfg(){
   $('cfgLen').innerHTML=LENS.map(([k,t])=>`<button class="chip" data-len="${k}" aria-pressed="${st.len===k}">${t}</button>`).join('');
   $('cfgTmr').innerHTML=TMRS.map(([k,t])=>`<button class="chip" data-tmr="${k}" aria-pressed="${st.tmr===k}">${t}</button>`).join('');
+  {const sh=(LENS.find(x=>x[0]===st.len)||LENS[1])[1]+' · '+(st.tmr?bn(st.tmr)+' সে.':'সময় নেই');$('cfgInfo').textContent=sh;$('cfgInfo2').textContent=sh}
   $('cfgHint').textContent=(st.len==='inf'?'যতক্ষণ খুশি খেলো, শেষে "খেলা শেষ করো" চাপো।':st.len[0]==='r'?`${bn(lenN(st))} রাউন্ড শেষে ম্যাচ শেষ হবে।`:`কেউ ${bn(lenN(st))} পয়েন্টে পৌঁছালে ম্যাচ শেষ।`)+(HAS_NET?' অনলাইনে হোস্টের সেটিং চলবে।':'');
 }
 $('cfgPanel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sfx.tap();if(b.dataset.len)st.len=b.dataset.len;if(b.dataset.tmr!=null)st.tmr=+b.dataset.tmr;save();drawCfg()});
@@ -928,7 +1046,7 @@ $('finish1').onclick=()=>{if(ON.active){if(ON.isHost)hostFinish();return}finishG
 $('newGame').onclick=()=>{if(ON.active){if(ON.isHost)hostNewGame();return}clearT();score={};rounds=0;lastGain={};G=null;st.pics=[];stats={};save();saveScore();drawLive();drawPlayers();show('s-setup')};
 
 /* ---------- header dust ---------- */
-if(!RM){const h=$('hdr');for(let i=0;i<14;i++){const d=document.createElement('span');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(4+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';h.appendChild(d)}}
+if(!RM){const h=$('hero');for(let i=0;i<14;i++){const d=document.createElement('span');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(4+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';h.appendChild(d)}}
 
 /* =================== ONLINE (each player on own phone) =================== */
 const HAS_NET=typeof mqtt!=='undefined';
@@ -1001,11 +1119,11 @@ function leaveRoom(quiet,msg){
       else{if(!quiet)send({t:'bye'});pub('pic/'+ON.me.id,'',true)}}catch(e){}
   const c=ON.client;setTimeout(()=>{try{c&&c.end(true)}catch(e){}},400);
   ON.client=null;ON.active=false;ON.isHost=false;ON.snap=null;H=null;
-  stopTimer();regRoles(customRoles());{const cp=$('customPanel');if(cp.parentElement.id==='s-lobby')$('localPanel').insertBefore(cp,$('live'))}
+  stopTimer();regRoles(customRoles());{const cp=$('customPanel');if(cp.parentElement.id==='s-lobby')$('mChitsBody').appendChild(cp)}
   $('netpill').hidden=true;$('lostv').hidden=true;$('rbar').hidden=true;document.body.classList.remove('hasbar');$('finish1').className='finish';$('finish1').textContent='খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';$('vpanel').hidden=true;$('pickv').classList.remove('on');$('curtain').className='';
   ['r-wait','f-wait','f-leave'].forEach(i=>$(i).hidden=true);
   $('c-done').style.display='';$('again').hidden=$('finish1').hidden=$('newGame').hidden=false;$('toSetup').textContent='সেটিং';$('mychip').hidden=true;
-  fillChit(null);setFold(0);show('s-setup');oErr(msg||'');drawRoles();
+  fillChit(null);setFold(0);show('s-online');oErr(msg||'');drawRoles();
 }
 function onMsg(topic,buf){
   const sub=topic.slice(ON.base.length),txt=buf.toString();
@@ -1050,7 +1168,7 @@ function onLobby(s){
   $('l-start').hidden=!ON.isHost;$('l-wait').hidden=ON.isHost;
   $('l-cfg').textContent=s.cfg?cfgText(s.cfg):'';
   const need=ON.isHost?needChits(n):0;
-  const cp=$('customPanel');if(ON.isHost&&n>ROLES.length){if(cp.parentElement.id!=='s-lobby')$('s-lobby').insertBefore(cp,$('l-start'));drawCustom()}else if(cp.parentElement.id==='s-lobby')$('localPanel').insertBefore(cp,$('live'));
+  const cp=$('customPanel');if(ON.isHost&&n>ROLES.length){if(cp.parentElement.id!=='s-lobby')$('s-lobby').insertBefore(cp,$('l-start'));drawCustom()}else if(cp.parentElement.id==='s-lobby')$('mChitsBody').appendChild(cp);
   $('l-start').disabled=n<4||n>MAXP||need>0;$('l-start').textContent=need?`আরও ${bn(need)}টা চিট বানাও`:n<4?`আরও ${bn(4-n)} জন লাগবে`:(s.rounds?'পরের রাউন্ড শুরু করো':'খেলা শুরু করো');
 }
 function drawPickedOn(s){const d=s.deal;if(!d)return;$('picked').innerHTML=s.players.map(x=>`<span class="pk ${d.done.includes(x.id)?'ok':''}" title="${esc(x.name)}">${faceOn(x.id)}</span>`).join('')}
@@ -1240,7 +1358,7 @@ function hostFinish(){if(!H||H.phase!=='res')return;H.phase='final';publishSnap(
 function hostNewGame(){if(!H)return;H.players.forEach(x=>H.scores[x.id]=0);H.stats={};H.cfg={len:st.len,tmr:st.tmr};H.rounds=0;H.deal=H.court=H.res=null;H.roles={};H.phase='lobby';publishSnap()}
 
 /* ---- online UI wiring ---- */
-if(HAS_NET){$('modes').hidden=false}
+
 $('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;sfx.tap();document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));
   const on=b.dataset.m==='online';$('onlinePanel').hidden=!on;$('localPanel').hidden=on;if(on){$('o-name').value=ON.me.name;drawMe()}});
 $('o-me').addEventListener('click',e=>{const a=e.target.closest('[data-pic]');if(a){sfx.tap();picIdx=-1;ON.me.name=cleanName($('o-name').value)||ON.me.name;openSheet()}});
@@ -1268,22 +1386,39 @@ function copyText(t,msg){let ok=false;try{if(window.CPApp&&CPApp.copy){CPApp.cop
 $('l-share').onclick=async()=>{sfx.tap();const t=shareText();try{if(window.CPApp&&CPApp.share){CPApp.share(t);return}}catch(e){}
   if(navigator.share){try{await navigator.share({title:'চোর পুলিশ',text:t});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(t,'লিংক কপি হয়েছে — বন্ধুদের পাঠাও')};
 $('l-copy').onclick=()=>{sfx.tap();copyText(ON.room,'রুম কোড কপি হয়েছে')};
-(function(){let r='';try{r=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}catch(e){}
-  if(HAS_NET&&/^[EHM]\d{4}$/.test(r)){document.querySelector('.mode[data-m="online"]').click();$('o-code').value=r;const v=$('o-invite');v.hidden=false;v.textContent=`বন্ধু তোমাকে রুম ${r}-এ ডেকেছে! নাম লিখে "রুমে ঢোকো" চাপো।`}})();
+setTimeout(function(){let r='';try{r=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}catch(e){}
+  if(HAS_NET&&/^[EHM]\d{4}$/.test(r)){$('mOnline').click();$('o-code').value=r;const v=$('o-invite');v.hidden=false;v.textContent=`বন্ধু তোমাকে রুম ${r}-এ ডেকেছে! নাম লিখে "রুমে ঢোকো" চাপো।`}},0);
 
 
-let lastBack=0;
-window.appBack=()=>{
+/* ---- game shell: menu, HUD, windows, back ---- */
+const TITLES={'s-menu':'','s-setup':'এক ফোনে খেলা','s-online':'অনলাইন','s-lobby':'অনলাইন রুম','s-deal':'চিট তোলা','s-court':'রাজদরবার','s-res':'ফলাফল','s-final':'চূড়ান্ত ফলাফল'};
+function setHud(id){document.body.dataset.scr=id;$('hudTitle').textContent=TITLES[id]||'';const pl=$('hudPill');let t='';
+  if(ON.active&&ON.room)t='রুম '+ON.room;else if(id==='s-deal'||id==='s-court'||id==='s-res'){const r=id==='s-res'?rounds:rounds+1;t=st.len[0]==='r'?`রাউন্ড ${bn(r)}/${bn(lenN(st))}`:`রাউন্ড ${bn(r)}`}
+  pl.textContent=t;pl.hidden=!t}
+function openM(id){sfx.tap();if(id==='mChits')drawRoles();$(id).hidden=false}
+document.addEventListener('click',e=>{const m=e.target.closest('.modal');if(!m)return;if(e.target===m||e.target.closest('[data-close]')){sfx.tap();m.hidden=true;drawRoles()}});
+$('mLocal').onclick=()=>{sfx.tap();drawPlayers();show('s-setup')};
+$('mOnline').onclick=()=>{sfx.tap();$('o-name').value=ON.me.name;drawMe();show('s-online')};
+$('mOnline').hidden=!HAS_NET;
+$('mCfgBtn').onclick=()=>openM('mCfg');$('mRulesBtn').onclick=()=>openM('mRules');
+$('tChits').onclick=()=>openM('mChits');$('tCfg').onclick=()=>openM('mCfg');$('tRules').onclick=()=>openM('mRules');$('tCfg2').onclick=()=>openM('mCfg');$('tRules2').onclick=()=>openM('mRules');
+let backT=0;
+function goBack(){
+  const open=[...document.querySelectorAll('.modal:not([hidden])')];if(open.length){open[open.length-1].hidden=true;drawRoles();return true}
   if($('camv').classList.contains('on')){closeCam();return true}
   if($('psheetBg').classList.contains('on')){closeSheet();return true}
-  const cur=document.querySelector('.scr.on').id;
-  if(ON.active){const now=Date.now();if(now-lastBack<2500){leaveRoom(false);return true}lastBack=now;const t=$('toast');t.textContent='রুম ছাড়তে আবার Back চাপো';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400);return true}
-  if(cur==='s-setup')return false;
-  if(cur==='s-final'||cur==='s-res'){clearT();drawLive();show('s-setup');return true}
+  const cur=(document.querySelector('.scr.on')||{}).id;
+  if(cur==='s-menu')return false;
+  if(cur==='s-setup'||cur==='s-online'){show('s-menu');return true}
   const now=Date.now();
-  if(now-lastBack<2500){clearT();$('curtain').className='';$('pickv').classList.remove('on');fillChit(null);setFold(0);G=null;drawLive();show('s-setup');return true}
-  lastBack=now;const t=$('toast');t.textContent='রাউন্ড বাতিল করতে আবার Back চাপো';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400);return true;
-};
+  if(ON.active){if(now-backT<2500){leaveRoom(false);return true}backT=now;toast('রুম ছাড়তে আবার পেছনে চাপো');return true}
+  if(cur==='s-final'||cur==='s-res'){clearT();stopTimer();drawLive();show('s-setup');return true}
+  if(now-backT<2500){clearT();stopTimer();$('curtain').className='';$('pickv').classList.remove('on');fillChit(null);setFold(0);G=null;drawLive();show('s-setup');return true}
+  backT=now;toast('রাউন্ড বাতিল করতে আবার পেছনে চাপো');return true}
+$('backBtn').onclick=()=>{sfx.tap();goBack()};
+setHud('s-menu');
+
+window.appBack=()=>goBack();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('camv').classList.contains('on'))closeCam()});
 drawSnd();drawPlayers();drawLive();drawCfg();
 }
