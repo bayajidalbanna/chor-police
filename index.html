@@ -196,7 +196,7 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
   </div>
   <div id="localPanel">
   <div class="panel">
-    <h2>খেলোয়াড় (৪–১০ জন)</h2>
+    <h2>খেলোয়াড় (৪–২০ জন)</h2>
     <div class="plist" id="plist"></div>
     <button class="ghost" id="addP" style="margin-top:10px;width:100%">+ খেলোয়াড় যোগ করো</button>
     <p class="hint">গোল ছবিতে টোকা দিয়ে প্রত্যেকে নিজের ছবি তুলে নাও। নতুন খেলা শুরু করলে ছবি মুছে যাবে।</p>
@@ -205,6 +205,13 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
     <h2>এই খেলার চিট</h2>
     <div class="mgrid" id="roleTags"></div>
     <p class="hint" id="roleHint"></p>
+  </div>
+  <div class="panel" id="customPanel">
+    <div class="meta"><h2>নিজের চিট বানাও</h2><span class="hint" id="cuCount"></span></div>
+    <p class="hint" style="margin:0 0 10px">১০ জনের বেশি খেললে প্রত্যেক বাড়তি খেলোয়াড়ের জন্য একটা নতুন চিট লাগবে। নাম, পয়েন্ট আর ধরন নিজেই ঠিক করো।</p>
+    <div class="culist" id="culist"></div>
+    <button class="ghost" id="cuAdd" style="width:100%;margin-top:10px">+ নতুন চিট বানাও</button>
+    <p class="cuneed" id="cuNeed" hidden></p>
   </div>
   <div class="panel" id="live" style="display:none"><div class="meta"><h2>চলতি পয়েন্ট</h2><span class="hint" id="liveN"></span></div><table class="score" id="liveScore"></table><button class="finish" id="finish2">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button></div>
   <button class="go gold" id="start">চিট বিলি করো</button>
@@ -249,6 +256,21 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pass .who{color:#ff9aab}}
 .prog{display:flex;gap:6px;justify-content:center;margin-top:4px;flex-wrap:wrap}
 .prog i{width:22px;height:8px;border-radius:4px;background:var(--line);transition:background .3s,width .3s}.prog i.d{background:var(--m)}.prog i.c{background:var(--gold);width:34px}
+.culist{display:grid;gap:10px}
+.cucard{border:2px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:8px;animation:slide .35s cubic-bezier(.2,1.2,.4,1) both}
+.cucard.used{border-color:var(--gold)}
+.curow{display:flex;align-items:center;gap:8px}
+.curow svg{width:44px;height:44px;flex:none}
+.curow input{flex:1;font:700 17px "Hind Siliguri",sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);min-height:44px}
+.curow input:focus{border-color:var(--gold)}
+.cudel{min-width:44px;padding:0;background:transparent;color:var(--mute);border:2px solid var(--line);box-shadow:none;font-size:22px}
+.cuopts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.custep{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.custep button{min-height:40px;width:40px;padding:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none;font-size:20px}
+.custep b{min-width:4.2em;text-align:center;font:800 16px "Baloo Da 2",sans-serif}
+.cutag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--gold);color:#2a1a00;margin-left:6px}
+.cuneed{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fde7ea;color:#9a1830;font-weight:700;text-align:center}
+.mchit i{display:block;font:600 10px/1.3 "Hind Siliguri",sans-serif;font-style:normal;color:#8a6d1d}
 .cfgl{font:700 15px "Hind Siliguri",sans-serif;color:var(--mute);margin:10px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:6px 14px;border-radius:999px;background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:16px}
@@ -334,7 +356,7 @@ body.hasbar main{padding-bottom:96px}
 .floor{position:relative;height:clamp(280px,46vh,400px);border-radius:24px;margin:10px 0 12px;background:radial-gradient(90% 70% at 50% 40%,#9a1830,#6b0e1e 70%,#4a0812);box-shadow:inset 0 0 0 6px #4a0812,inset 0 0 0 9px #e8b923,inset 0 0 50px rgba(0,0,0,.55);overflow:hidden}
 .floor::before{content:"";position:absolute;inset:18px;border-radius:16px;border:2px dashed rgba(232,185,35,.45);background:radial-gradient(rgba(232,185,35,.13) 1.4px,transparent 1.8px) 0 0/18px 18px;pointer-events:none}
 .floor::after{content:"রাজদরবার";position:absolute;left:50%;bottom:22px;translate:-50% 0;font:800 13px "Baloo Da 2",sans-serif;letter-spacing:.02em;color:rgba(232,185,35,.55);pointer-events:none}
-.mini{position:absolute;width:60px;height:60px;min-height:0;margin:-30px 0 0 -30px;padding:0;border:0;border-radius:3px;background:linear-gradient(135deg,#fffaf0,#e7dcc1);background-image:repeating-linear-gradient(180deg,transparent 0 9px,rgba(70,110,190,.2) 9px 10px),linear-gradient(135deg,#fffaf0,#e7dcc1);box-shadow:3px 3px 0 #ddd0b0,4px 4px 0 rgba(0,0,0,.1),0 10px 14px -6px rgba(0,0,0,.6);transform:rotate(var(--r));animation:toss .75s calc(var(--i)*70ms) cubic-bezier(.2,1.1,.4,1) both;cursor:pointer;overflow:visible}
+.mini{position:absolute;width:var(--ms,60px);height:var(--ms,60px);min-height:0;margin:calc(var(--ms,60px)/-2) 0 0 calc(var(--ms,60px)/-2);padding:0;border:0;border-radius:3px;background:linear-gradient(135deg,#fffaf0,#e7dcc1);background-image:repeating-linear-gradient(180deg,transparent 0 9px,rgba(70,110,190,.2) 9px 10px),linear-gradient(135deg,#fffaf0,#e7dcc1);box-shadow:3px 3px 0 #ddd0b0,4px 4px 0 rgba(0,0,0,.1),0 10px 14px -6px rgba(0,0,0,.6);transform:rotate(var(--r));animation:toss .75s calc(var(--i)*70ms) cubic-bezier(.2,1.1,.4,1) both;cursor:pointer;overflow:visible}
 .mini::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 18%),linear-gradient(180deg,rgba(0,0,0,.06),transparent 18%);border-radius:3px}
 @keyframes toss{from{transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r) + 540deg)) scale(.3);opacity:0}55%{opacity:1}to{transform:rotate(var(--r))}}
 .floor.live .mini{animation:wig 2.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
@@ -545,9 +567,9 @@ const first=s=>{try{const it=new Intl.Segmenter('bn',{granularity:'grapheme'}).s
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let T=[];const later=(f,ms)=>T.push(setTimeout(f,ms));const clearT=()=>{T.forEach(clearTimeout);T=[]};
 
-let st={players:['খেলোয়াড় ১','খেলোয়াড় ২','খেলোয়াড় ৩','খেলোয়াড় ৪'],snd:true,pics:[],len:'r5',tmr:90};
+let st={players:['খেলোয়াড় ১','খেলোয়াড় ২','খেলোয়াড় ৩','খেলোয়াড় ৪'],snd:true,pics:[],len:'r5',tmr:90,custom:[]};
 const okPic=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:null;
-try{const s=JSON.parse(localStorage.getItem('rmcp-bn')||'null');if(s&&Array.isArray(s.players)){st.players=s.players.slice(0,10);if(s.snd===false)st.snd=false;if(Array.isArray(s.pics))st.pics=s.pics.slice(0,10).map(okPic);if(/^(r\d+|p\d+|inf)$/.test(s.len))st.len=s.len;if([0,60,90,120].includes(s.tmr))st.tmr=s.tmr}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('rmcp-bn')||'null');if(s&&Array.isArray(s.players)){st.players=s.players.slice(0,20);if(Array.isArray(s.custom))st.custom=s.custom.slice(0,10).map(c=>({n:cuName(c&&c.n),p:+(c&&c.p)||0,hide:!!(c&&c.hide),crim:!!(c&&c.crim)}));if(s.snd===false)st.snd=false;if(Array.isArray(s.pics))st.pics=s.pics.slice(0,20).map(okPic);if(/^(r\d+|p\d+|inf)$/.test(s.len))st.len=s.len;if([0,60,90,120].includes(s.tmr))st.tmr=s.tmr}}catch(e){}
 const save=()=>{try{localStorage.setItem('rmcp-bn',JSON.stringify(st))}catch(e){try{localStorage.setItem('rmcp-bn',JSON.stringify({...st,pics:[]}))}catch(e2){}}};
 const faceOf=(pic,name,idx,cls)=>pic?`<img class="face ${cls||''}" src="${pic}" alt="">`:`<span class="face ${cls||''}" style="background:${AVC[(idx<0?0:idx)%10]}">${esc(first(String(name).trim()||'?'))}</span>`;
 const faceByName=(n,cls)=>{const i=names().indexOf(n);return faceOf(i<0?null:st.pics[i],n,i<0?[...n].length:i,cls)};
@@ -596,7 +618,18 @@ function fireworks(n){for(let k=0;k<n;k++)later(()=>{const x=innerWidth*(.2+Math
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('file')||b.classList.contains('avb')||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));try{setBar(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
-const rolesFor=n=>ROLES.slice(0,n);
+const CUC=['#0f766e','#9d174d','#7c3aed','#b45309','#1d4ed8','#be123c','#15803d','#a16207','#0369a1','#6d28d9'];
+const MAXP=20,MAXC=10;
+const RK=Object.fromEntries(ROLES.map(r=>[r.k,r]));
+const onA=()=>{try{return !!ON.active}catch(e){return false}};
+const cuName=v=>String(v==null?'':v).replace(/[<>&"'`\u0000-\u001f]/g,'').trim().slice(0,14);
+const shareOf=k=>k>0?Math.round(500/k/10)*10:0;
+function cuRole(c,i){const n=cuName(c.n)||('চিট '+bn(i+1)),crim=!!c.crim,hide=crim||!!c.hide,p=crim?0:Math.max(0,Math.min(5000,Math.round((+c.p||0)/50)*50));
+  return {k:'c'+i,n,p,c:CUC[i%10],hide,crim,custom:true,tip:hide?'তোমার পরিচয় গোপন থাকবে।':'তোমার পরিচয় প্রকাশ হবে।'}}
+function regRoles(list){list.forEach(r=>{const L=esc(first(r.n)||'?');ICON[r.k]=`<circle cx="32" cy="32" r="28" fill="${r.c}"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 3"/>${r.crim?'<path d="M14 21q18-8 36 0v5q-18 7-36 0z" fill="#22070c" opacity=".85"/>':''}<text x="32" y="${r.crim?46:42}" text-anchor="middle" font-size="${r.crim?18:24}" font-weight="800" fill="#fff" font-family="Baloo Da 2,Hind Siliguri,sans-serif">${L}</text>`;RK[r.k]=r})}
+const customRoles=()=>(st.custom||[]).slice(0,MAXC).map(cuRole);
+const rolesFor=n=>ROLES.concat(customRoles()).slice(0,n);
+const needChits=n=>Math.max(0,n-ROLES.length-customRoles().length);
 const crimCount=n=>rolesFor(n).filter(r=>r.crim).length;
 const names=()=>st.players.map((p,i)=>p.trim()||'খেলোয়াড় '+bn(i+1));
 
@@ -604,14 +637,37 @@ const names=()=>st.players.map((p,i)=>p.trim()||'খেলোয়াড় '+b
 function drawPlayers(){
   const n=st.players.length;
   $('plist').innerHTML=st.players.map((p,i)=>`<div class="prow" style="animation-delay:${i*40}ms"><button class="avb" data-pic="${i}" aria-label="${esc(p)}-এর ছবি">${faceOf(st.pics[i],p.trim()||String(i+1),i)}<span class="cam">${CAM}</span></button><input value="${esc(p)}" data-i="${i}" aria-label="খেলোয়াড় ${bn(i+1)}-এর নাম" maxlength="20"><button data-del="${i}" aria-label="মুছে ফেলো" ${n<=4?'disabled':''}>×</button></div>`).join('');
-  $('addP').disabled=n>=10;drawRoles();
+  $('addP').disabled=n>=MAXP;drawRoles();
 }
-function drawRoles(){
-  const n=st.players.length,k=crimCount(n);
-  $('roleTags').innerHTML=rolesFor(n).map((r,i)=>`<div class="mchit" style="--r:${i%2?2.5:-2.5}deg;--i:${i}">${ico(r.k)}<b>${r.n}</b><span>${r.crim?'০০০':bn(r.p)}</span>${r.hide?'<em>লুকানো</em>':''}</div>`).join('');
+function drawRoles(skipCu){
+  const n=st.players.length,k=crimCount(n),need=needChits(n);regRoles(customRoles());
+  $('roleTags').innerHTML=rolesFor(n).map((r,i)=>`<div class="mchit" style="--r:${i%2?2.5:-2.5}deg;--i:${i}">${ico(r.k)}<b>${r.n}</b><span>${r.crim?'০০০':bn(r.p)}</span>${r.hide?'<em>লুকানো</em>':''}${r.custom?'<i>নিজের চিট</i>':''}</div>`).join('');
   const h=rolesFor(n).filter(r=>r.hide).length;
-  $('roleHint').textContent=`${bn(n)} জনের খেলায় ${bn(h)} জন লুকানো, তাদের মধ্যে ${bn(k)} জন অপরাধী। পুলিশ পাবে ${bn(k)}টা সুযোগ, প্রতি অপরাধী ধরলে +${bn(500/k)}।`;
+  $('roleHint').textContent=need?`${bn(n)} জনের জন্য আরও ${bn(need)}টা চিট লাগবে — নিচে "নিজের চিট বানাও" থেকে বানাও।`:`${bn(n)} জনের খেলায় ${bn(h)} জন লুকানো, তাদের মধ্যে ${bn(k)} জন অপরাধী। পুলিশ পাবে ${bn(k)}টা সুযোগ, প্রতি অপরাধী ধরলে +${bn(shareOf(k))}।`;
+  $('start').disabled=need>0;$('start').textContent=need?`আরও ${bn(need)}টা চিট বানাও`:'চিট বিলি করো';
+  if(!skipCu)drawCustom();else{const nd=$('cuNeed');nd.hidden=!need;nd.textContent=need?`${bn(n)} জন খেলবে — আরও ${bn(need)}টা চিট বানাতে হবে।`:''}
 }
+
+function drawCustom(){
+  const list=st.custom||[],n=onA()&&ON.snap?ON.snap.players.length:st.players.length,used=Math.max(0,n-ROLES.length),need=needChits(n);
+  $('cuCount').textContent=`${bn(list.length)} / ${bn(MAXC)}`;
+  $('culist').innerHTML=list.length?list.map((c,i)=>{const r=cuRole(c,i);return `<div class="cucard ${i<used?'used':''}" data-cu="${i}">
+    <div class="curow">${ico(r.k)}<input value="${esc(c.n||'')}" maxlength="14" placeholder="চিটের নাম, যেমন জমিদারনী" data-cun="${i}" aria-label="চিট ${bn(i+1)}-এর নাম"><button class="cudel" data-cudel="${i}" aria-label="চিট মুছে ফেলো">×</button></div>
+    <div class="cuopts"><span class="custep"><button data-cup="${i}" data-d="-100" aria-label="পয়েন্ট কমাও" ${r.crim?'disabled':''}>−</button><b>${r.crim?'০০০':bn(r.p)}</b><button data-cup="${i}" data-d="100" aria-label="পয়েন্ট বাড়াও" ${r.crim?'disabled':''}>+</button></span>
+    <button class="chip" data-cuh="${i}" aria-pressed="${r.hide}" ${r.crim?'disabled':''}>লুকানো</button><button class="chip" data-cuc="${i}" aria-pressed="${r.crim}">অপরাধী</button>${i<used?'<span class="cutag">এই খেলায় আছে</span>':''}</div></div>`}).join(''):'<p class="hint" style="margin:0">এখনও কোনো নিজের চিট নেই।</p>';
+  $('cuAdd').disabled=list.length>=MAXC;
+  const nd=$('cuNeed');nd.hidden=!need;nd.textContent=need?`${bn(n)} জন খেলবে — আরও ${bn(need)}টা চিট বানাতে হবে।`:'';
+}
+function cuChanged(){save();regRoles(customRoles());if(onA()){drawCustom();if(ON.snap&&ON.snap.phase==='lobby')onLobby(ON.snap)}else drawRoles()}
+$('cuAdd').onclick=()=>{if((st.custom||[]).length>=MAXC)return;sfx.tap();st.custom=st.custom||[];st.custom.push({n:'',p:500,hide:false,crim:false});cuChanged();const ins=document.querySelectorAll('#culist input');if(ins.length)ins[ins.length-1].focus()};
+$('culist').addEventListener('input',e=>{const i=e.target.dataset.cun;if(i==null)return;st.custom[+i].n=cuName(e.target.value);save();regRoles(customRoles());const card=e.target.closest('.cucard');const sv=card&&card.querySelector('svg');if(sv)sv.innerHTML=ICON['c'+i];if(!onA())$('roleTags').innerHTML=rolesFor(st.players.length).map((r,j)=>`<div class="mchit" style="--r:${j%2?2.5:-2.5}deg;--i:0">${ico(r.k)}<b>${r.n}</b><span>${r.crim?'০০০':bn(r.p)}</span>${r.hide?'<em>লুকানো</em>':''}${r.custom?'<i>নিজের চিট</i>':''}</div>`).join('')});
+$('culist').addEventListener('change',e=>{if(e.target.dataset.cun==null)return;save();regRoles(customRoles());if(onA()){if(ON.snap&&ON.snap.phase==='lobby')onLobby(ON.snap)}else drawRoles(true)});
+$('culist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const C=st.custom;
+  if(b.dataset.cudel!=null){C.splice(+b.dataset.cudel,1)}
+  else if(b.dataset.cup!=null){const c=C[+b.dataset.cup];c.p=Math.max(0,Math.min(5000,(+c.p||0)+(+b.dataset.d)))}
+  else if(b.dataset.cuh!=null){const c=C[+b.dataset.cuh];c.hide=!c.hide}
+  else if(b.dataset.cuc!=null){const c=C[+b.dataset.cuc];c.crim=!c.crim;if(c.crim)c.hide=true}
+  else return;sfx.tap();cuChanged()});
 $('plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){st.players[+i]=e.target.value;save();if(!st.pics[+i]){const av=e.target.previousElementSibling.querySelector('.face');if(av)av.textContent=first(e.target.value.trim()||String(+i+1))}}});
 $('plist').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d&&st.players.length>4){sfx.tap();st.players.splice(+d.dataset.del,1);st.pics.splice(+d.dataset.del,1);save();drawPlayers();return}
   const a=e.target.closest('[data-pic]');if(a){sfx.tap();picIdx=+a.dataset.pic;openSheet()}});
@@ -657,7 +713,7 @@ function onPicFile(e){const f=e.target.files&&e.target.files[0];e.target.value='
     setP(idx,c.toDataURL('image/jpeg',.82));celebratePic(idx)};
   im.onerror=()=>URL.revokeObjectURL(url);im.src=url}
 $('picIn').addEventListener('change',onPicFile);$('camIn').addEventListener('change',onPicFile);
-$('addP').onclick=()=>{if(st.players.length>=10)return;sfx.tap();st.players.push('খেলোয়াড় '+bn(st.players.length+1));save();drawPlayers();const ins=$('plist').querySelectorAll('input');ins[ins.length-1].select()};
+$('addP').onclick=()=>{if(st.players.length>=MAXP)return;sfx.tap();st.players.push('খেলোয়াড় '+bn(st.players.length+1));save();drawPlayers();const ins=$('plist').querySelectorAll('input');ins[ins.length-1].select()};
 
 function sortedNames(list){return Object.entries(score).filter(([p])=>!list||list.includes(p)).sort((a,b)=>b[1]-a[1]).map(e=>e[0])}
 function rankHTML(list,gain,prevOrder){
@@ -713,7 +769,7 @@ function toast(m){const t=$('tst');t.textContent=m;t.classList.add('on');clearTi
 /* ---------- deal: chits on the court floor ---------- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startRound(){
-  clearT();if(rounds>0&&matchOver(st,rounds,score)){toast('ম্যাচ শেষ হয়ে গেছে!');finishGame();return}
+  clearT();if(needChits(st.players.length)>0){toast('আগে বাড়তি চিট বানাও');return}if(rounds>0&&matchOver(st,rounds,score)){toast('ম্যাচ শেষ হয়ে গেছে!');finishGame();return}
   const ps=names(),n=ps.length;
   G={ps,pics:ps.map((_,i)=>st.pics[i]||null),chits:shuffle(rolesFor(n).slice()),roles:new Array(n).fill(null),k:crimCount(n),left:ps.map((_,i)=>i),cur:-1,done:0,busy:true,picks:[],scored:false,lock:true};
   ps.forEach(p=>{if(!(p in score))score[p]=0});
@@ -726,9 +782,9 @@ function startRound(){
 }
 function layFloor(nn){
   const fl=$('floor'),n=nn||G.chits.length;fl.className='floor';
-  const W=fl.clientWidth||340,H=fl.clientHeight||320,cols=n<=4?2:n<=9?3:4,rows=Math.ceil(n/cols);
+  const W=fl.clientWidth||340,H=fl.clientHeight||320,cols=n<=4?2:n<=9?3:n<=16?4:5,rows=Math.ceil(n/cols);fl.style.setProperty('--ms',n>16?'48px':n>12?'54px':'60px');
   fl.innerHTML=Array.from({length:n},(_,j)=>{const r=Math.floor(j/cols),cc=j-r*cols,inRow=r===rows-1?n-r*cols:cols;
-    const x=12+76*((cc+.5+(cols-inRow)/2)/cols)+(Math.random()-.5)*9,y=12+70*((r+.5)/rows)+(Math.random()-.5)*8,rot=Math.round((Math.random()-.5)*60);
+    const x=12+76*((cc+.5+(cols-inRow)/2)/cols)+(Math.random()-.5)*(n>9?4:9),y=12+70*((r+.5)/rows)+(Math.random()-.5)*(n>9?3:8),rot=Math.round((Math.random()-.5)*60);
     return `<button class="mini" data-c="${j}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${rot}deg;--i:${j};--fx:${Math.round(W/2-x*W/100)}px;--fy:${Math.round(H/2-y*H/100)}px" aria-label="চিট ${bn(j+1)}"></button>`}).join('')+'<div class="cd" id="cd"></div>';
 }
 function drawPicked(newI){$('picked').innerHTML=G.ps.map((p,i)=>`<span class="pk ${G.roles[i]?'ok':''} ${i===newI?'new':''}" title="${esc(p)}">${gFace(i)}</span>`).join('')}
@@ -828,7 +884,7 @@ function offCatch(b){if(!b||!G||G.lock||b.classList.contains('flipped')||G.picks
 function settle(){
   if(G.scored)return;G.scored=true;
   G.prevOrder=sortedNames(G.ps);G.prev={...score};
-  rounds++;lastGain={};const share=500/G.k;G.round={};
+  rounds++;lastGain={};const share=shareOf(G.k);G.round={};
   G.ps.forEach((p,i)=>{const r=G.roles[i];let g=0;
     if(r.police)g=share*G.picks.filter(j=>G.roles[j].crim).length;
     else if(r.crim)g=G.picks.includes(i)?0:share;
@@ -876,7 +932,6 @@ if(!RM){const h=$('hdr');for(let i=0;i<14;i++){const d=document.createElement('s
 
 /* =================== ONLINE (each player on own phone) =================== */
 const HAS_NET=typeof mqtt!=='undefined';
-const RK=Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const BROKERS={E:'wss://broker.emqx.io:8084/mqtt',H:'wss://broker.hivemq.com:8884/mqtt',M:'wss://test.mosquitto.org:8081'};
 const ON={active:false,isHost:false,client:null,room:'',base:'',me:{id:'',name:'',pic:null},snap:null,keys:null,hostKey:null,hostPubStr:'',pendingRole:null,myRole:null,pics:{},callSeq:-1,taken:{},viewOpen:false,pickSent:false,cpicks:0,courtReady:false,lockCatch:false,helloT:0};
 try{const m=JSON.parse(localStorage.getItem('cp-online')||'null');if(m){ON.me.id=String(m.id||'').replace(/[^a-z0-9]/g,'').slice(0,12);ON.me.name=String(m.name||'').slice(0,20);ON.me.pic=okPic(m.pic)}}catch(e){}
@@ -946,10 +1001,11 @@ function leaveRoom(quiet,msg){
       else{if(!quiet)send({t:'bye'});pub('pic/'+ON.me.id,'',true)}}catch(e){}
   const c=ON.client;setTimeout(()=>{try{c&&c.end(true)}catch(e){}},400);
   ON.client=null;ON.active=false;ON.isHost=false;ON.snap=null;H=null;
-  stopTimer();$('netpill').hidden=true;$('lostv').hidden=true;$('rbar').hidden=true;document.body.classList.remove('hasbar');$('finish1').className='finish';$('finish1').textContent='খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';$('vpanel').hidden=true;$('pickv').classList.remove('on');$('curtain').className='';
+  stopTimer();regRoles(customRoles());{const cp=$('customPanel');if(cp.parentElement.id==='s-lobby')$('localPanel').insertBefore(cp,$('live'))}
+  $('netpill').hidden=true;$('lostv').hidden=true;$('rbar').hidden=true;document.body.classList.remove('hasbar');$('finish1').className='finish';$('finish1').textContent='খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';$('vpanel').hidden=true;$('pickv').classList.remove('on');$('curtain').className='';
   ['r-wait','f-wait','f-leave'].forEach(i=>$(i).hidden=true);
   $('c-done').style.display='';$('again').hidden=$('finish1').hidden=$('newGame').hidden=false;$('toSetup').textContent='সেটিং';$('mychip').hidden=true;
-  fillChit(null);setFold(0);show('s-setup');oErr(msg||'');
+  fillChit(null);setFold(0);show('s-setup');oErr(msg||'');drawRoles();
 }
 function onMsg(topic,buf){
   const sub=topic.slice(ON.base.length),txt=buf.toString();
@@ -959,7 +1015,7 @@ function onMsg(topic,buf){
   if(sub==='s'){if(!ON.isHost)onSnap(m);return}
   if(sub==='h'){if(ON.isHost)hostMsg(m);return}
   if(sub==='p/'+ON.me.id){
-    if(m.t==='reject'){leaveRoom(true,m.why==='full'?'রুমে আর জায়গা নেই (সর্বোচ্চ ১০ জন)।':'এই রুমে খেলা শুরু হয়ে গেছে।');return}
+    if(m.t==='reject'){leaveRoom(true,m.why==='full'?'রুমে আর জায়গা নেই (সর্বোচ্চ ২০ জন)।':'এই রুমে খেলা শুরু হয়ে গেছে।');return}
     if(m.t==='role'){ON.pendingRole=m;useRole()}}
 }
 async function useRole(){const m=ON.pendingRole;if(!m||!ON.hostKey)return;ON.pendingRole=null;
@@ -972,7 +1028,8 @@ function onSnap(s){
   if(!Array.isArray(s.players)||typeof s.phase!=='string')return;
   if(ON.snap&&!ON.isHost&&typeof s.v==='number'&&s.host===ON.snap.host&&s.v<=ON.snap.v)return;
   $('lostv').hidden=true;
-  s.players=s.players.slice(0,10).map(x=>({id:cleanId(x&&x.id)||'x',name:cleanName(x&&x.name)||'?',off:!!(x&&x.off)}));
+  if(Array.isArray(s.cr))regRoles(s.cr.slice(0,10).map((c,i)=>cuRole(c||{},i)));
+  s.players=s.players.slice(0,20).map(x=>({id:cleanId(x&&x.id)||'x',name:cleanName(x&&x.name)||'?',off:!!(x&&x.off)}));
   if(!ON.isHost&&s.hostPub&&JSON.stringify(s.hostPub)!==ON.hostPubStr){ON.hostPubStr=JSON.stringify(s.hostPub);derive(ON.keys.kp.privateKey,s.hostPub).then(k=>{ON.hostKey=k;useRole()}).catch(()=>{})}
   const prev=ON.snap;ON.snap=s;
   const inMatch=s.players.some(x=>x.id===ON.me.id);
@@ -989,10 +1046,12 @@ function onLobby(s){
   if(!document.getElementById('s-lobby').classList.contains('on')){clearT();$('pickv').classList.remove('on');show('s-lobby')}
   const n=s.players.length;
   $('l-list').innerHTML=s.players.map(x=>`<div class="lp ${x.off?'off':''}">${faceOn(x.id)}<b>${esc(x.name)}${meTag(x.id)}</b>${x.id===s.host?'<span class="tag">হোস্ট</span>':''}</div>`).join('');
-  $('l-count').textContent=`${bn(n)} জন · দরকার ৪–১০ জন`;
+  $('l-count').textContent=`${bn(n)} জন · ৪–২০ জন খেলতে পারবে`;
   $('l-start').hidden=!ON.isHost;$('l-wait').hidden=ON.isHost;
   $('l-cfg').textContent=s.cfg?cfgText(s.cfg):'';
-  $('l-start').disabled=n<4||n>10;$('l-start').textContent=n<4?`আরও ${bn(4-n)} জন লাগবে`:(s.rounds?'পরের রাউন্ড শুরু করো':'খেলা শুরু করো');
+  const need=ON.isHost?needChits(n):0;
+  const cp=$('customPanel');if(ON.isHost&&n>ROLES.length){if(cp.parentElement.id!=='s-lobby')$('s-lobby').insertBefore(cp,$('l-start'));drawCustom()}else if(cp.parentElement.id==='s-lobby')$('localPanel').insertBefore(cp,$('live'));
+  $('l-start').disabled=n<4||n>MAXP||need>0;$('l-start').textContent=need?`আরও ${bn(need)}টা চিট বানাও`:n<4?`আরও ${bn(4-n)} জন লাগবে`:(s.rounds?'পরের রাউন্ড শুরু করো':'খেলা শুরু করো');
 }
 function drawPickedOn(s){const d=s.deal;if(!d)return;$('picked').innerHTML=s.players.map(x=>`<span class="pk ${d.done.includes(x.id)?'ok':''}" title="${esc(x.name)}">${faceOn(x.id)}</span>`).join('')}
 function holdOf(s,id){const t=s.deal&&s.deal.taken||{};const c=Object.keys(t).find(k=>t[k]===id);return c==null?null:+c}
@@ -1127,7 +1186,7 @@ function onFinalEnter(s){
 /* ---- host: owns the hidden truth (who has which chit) ---- */
 let H=null;
 function hostInit(keys){H={kp:keys.kp,players:[{id:ON.me.id,name:ON.me.name}],keys:{},off:{},scores:{[ON.me.id]:0},stats:{},votes:{},cfg:{len:st.len,tmr:st.tmr},rounds:0,round:0,phase:'lobby',v:0,roles:{},chits:[],deal:null,court:null,res:null,timer:null}}
-function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,cfg:H.cfg,stats:H.stats,
+function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,cfg:H.cfg,stats:H.stats,cr:H.cr||[],
   players:H.players.map(x=>({id:x.id,name:x.name,off:!!H.off[x.id]})),scores:H.scores,deal:H.deal,court:H.court,res:H.res};
   pub('s',s,true);onSnap(JSON.parse(JSON.stringify(s)))}
 function hostMsg(m){if(!H||!m)return;const id=cleanId(m.id);if(!id)return;
@@ -1138,12 +1197,12 @@ function hostMsg(m){if(!H||!m)return;const id=cleanId(m.id);if(!id)return;
   if(m.t==='pick')hostPick(id,m.c);else if(m.t==='fold')hostFold(id);else if(m.t==='catch')hostCatch(id,cleanId(m.target))}
 async function hostHello(id,m){
   const name=cleanName(m.name)||'খেলোয়াড়';let x=H.players.find(y=>y.id===id);
-  if(!x){if(H.phase!=='lobby'){pub('p/'+id,{t:'reject',why:'started'});return}if(H.players.length>=10){pub('p/'+id,{t:'reject',why:'full'});return}
+  if(!x){if(H.phase!=='lobby'){pub('p/'+id,{t:'reject',why:'started'});return}if(H.players.length>=MAXP){pub('p/'+id,{t:'reject',why:'full'});return}
     x={id,name};H.players.push(x);if(H.scores[id]==null)H.scores[id]=0}else x.name=name;
   delete H.off[id];
   if(m.pub&&m.pub.x&&m.pub.y){try{H.keys[id]=await derive(H.kp.privateKey,m.pub);if(H.roles[id])sendRole(id)}catch(e){}}
   publishSnap()}
-function hostStart(){if(!H||!(H.phase==='lobby'||H.phase==='res'))return;const n=H.players.length;if(n<4||n>10)return;if(H.rounds&&matchOver(H.cfg,H.rounds,H.scores))return;
+function hostStart(){if(!H||!(H.phase==='lobby'||H.phase==='res'))return;const n=H.players.length;if(n<4||n>MAXP||needChits(n)>0)return;H.cr=(st.custom||[]).slice(0,MAXC).map(c=>({n:cuName(c.n),p:+c.p||0,hide:!!c.hide,crim:!!c.crim}));regRoles(H.cr.map(cuRole));if(H.rounds&&matchOver(H.cfg,H.rounds,H.scores))return;
   H.round++;H.chits=shuffle(rolesFor(n).map(r=>r.k));H.roles={};H.votes={};clearTimeout(H.timer);
   H.deal={n,taken:{},go:Date.now()+n*70+900+3300,done:[]};H.court=null;H.res=null;H.phase='deal';
   H.players.forEach(x=>pub('p/'+x.id,'',true));publishSnap()}
@@ -1172,7 +1231,7 @@ function hostCatch(id,t){const c=H.court;if(H.phase!=='court'||id!==c.police||c.
   const k=H.roles[t];c.picks.push([t,k,!!RK[k].crim]);publishSnap();
   if(c.picks.length>=c.K){const Rn=H.round;setTimeout(()=>{if(H&&H.round===Rn&&H.phase==='court')hostSettle()},3800)}}
 function hostSettle(){const c=H.court,ids=H.players.map(x=>x.id);const prevOrder=ids.slice().sort((a,b)=>(H.scores[b]||0)-(H.scores[a]||0)),prev={...H.scores};
-  const share=500/c.K,caughtIds=c.picks.filter(p=>p[2]).map(p=>p[0]),gain={};
+  const share=shareOf(c.K),caughtIds=c.picks.filter(p=>p[2]).map(p=>p[0]),gain={};
   ids.forEach(id=>{const r=RK[H.roles[id]];let g=0;if(r.police){g=share*caughtIds.length;addStat(H.stats,id,'pc',caughtIds.length)}else if(r.crim){g=caughtIds.includes(id)?0:share;if(!caughtIds.includes(id))addStat(H.stats,id,'esc',1)}else{g=r.p;addStat(H.stats,id,'luck',r.p)}
     const vt=H.votes[id];if(vt&&RK[H.roles[vt]]&&RK[H.roles[vt]].crim){g+=200;addStat(H.stats,id,'vr',1)}
     gain[id]=g;H.scores[id]=(H.scores[id]||0)+g});
