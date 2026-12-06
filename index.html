@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>চোর পুলিশ</title>
 <meta name="theme-color" content="#3d0812">
-<meta name="description" content="চোর পুলিশ — বাংলা চিট খেলা। এক ফোনে, অনলাইনে বা আসল কাগজে বন্ধুদের সাথে খেলো।">
+<meta name="description" content="চোর পুলিশ — বাংলা চিট খেলা। এক ফোনে বা অনলাইনে বন্ধুদের সাথে খেলো।">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link href="fonts/fonts.css" rel="stylesheet">
@@ -227,7 +227,6 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
   <div class="menu">
     <button class="mbtn gold" id="mLocal"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="22" height="28" rx="3" fill="#fff8e6" transform="rotate(-12 18 24)"/><rect x="18" y="8" width="22" height="28" rx="3" fill="#fff" transform="rotate(10 29 22)"/><path d="M24 17l3 6 6 .5-4.5 4 1.5 6-6-3.5-6 3.5 1.5-6-4.5-4 6-.5z" fill="#e8b923" transform="rotate(10 29 22)"/></svg></span><span>এক ফোনে খেলো<small>ফোন হাতে হাতে ঘুরবে · ৪–২০ জন</small></span></button>
     <button class="mbtn red" id="mOnline"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><path d="M8 20a23 23 0 0132 0"/><path d="M14 27a14 14 0 0120 0"/><path d="M20 34a5 5 0 018 0"/><circle cx="24" cy="39" r="2.6" fill="#fff" stroke="none"/></svg></span><span>অনলাইনে খেলো<small>সবাই নিজের ফোনে, রুম কোড দিয়ে</small></span></button>
-    <button class="mbtn paper" id="mPaper"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h22l8 8v24H10z" fill="#fffdf3"/><path d="M32 8v8h8" fill="#e8dcc0"/><path d="M15 20h20M15 26h20M15 32h13" stroke="#9db4e0" stroke-width="2"/><path d="M13 8v32" stroke="#e05a6c" stroke-width="1.5"/><path d="M30 34l9-15 3 2-9 15-4 1z" fill="#1b2a7a"/></svg></span><span>আসল কাগজে খেলো<small>নিজেদের চিট — অ্যাপ শুধু হিসাব রাখবে</small></span></button>
     <div class="mrow"><button class="mbtn sm" id="mCfgBtn"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#f2c230"/><circle cx="24" cy="24" r="7" fill="#6b0e1e"/></svg></span>সেটিং</button><button class="mbtn sm" id="mRulesBtn"><span class="mi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10q9-4 18 1v29q-9-5-18-1z" fill="#fff8e6"/><path d="M42 10q-9-4-18 1v29q9-5 18-1z" fill="#f3e1b8"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#c99a12" stroke-width="2.5" stroke-linecap="round"/></svg></span>নিয়ম</button></div>
   </div>
 </section>
@@ -245,33 +244,10 @@ details.rules ol{margin:6px 0 0;padding-left:1.3em}
     <button class="tile" id="tCfg"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#f2c230"/><circle cx="24" cy="24" r="7" fill="#6b0e1e"/></svg></span><b>ম্যাচ</b><small id="cfgInfo"></small></button>
     <button class="tile" id="tRules"><span class="ti"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10q9-4 18 1v29q-9-5-18-1z" fill="#fff8e6"/><path d="M42 10q-9-4-18 1v29q9-5 18-1z" fill="#f3e1b8"/><path d="M11 17h8M11 23h8M29 17h8M29 23h8" stroke="#c99a12" stroke-width="2.5" stroke-linecap="round"/></svg></span><b>নিয়ম</b><small>কীভাবে খেলবে</small></button>
   </div>
-  <div class="panel khata" id="live" style="display:none"><div class="meta"><h2>খাতার হিসাব</h2><span class="hint" id="liveN"></span></div><table class="score" id="liveScore"></table><button class="finish" id="finish2">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button></div>
+  <div class="panel khata" id="live" style="display:none"><div class="meta"><h2>খাতার হিসাব</h2><span class="hint" id="liveN"></span></div><div class="sheetwrap"><table class="sheet" id="liveScore"></table></div><button class="finish" id="finish2">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button></div>
   <div class="cta"><button class="go gold big" id="start">চিট বিলি করো</button></div>
 </section>
 
-<section class="scr" id="s-paper">
-  <div class="ribbon"><span>আসল কাগজে খেলা</span></div>
-  <div id="ppA">
-    <div class="panel"><div class="meta"><h2>খেলোয়াড়</h2><span class="cnt" id="ppCount"></span></div><div class="ppnames" id="ppNames"></div><button class="ghost" id="ppEdit" style="width:100%;margin-top:12px">খেলোয়াড় বদলাও</button></div>
-    <div class="panel khata"><h2>কাগজে এই চিটগুলো লেখো</h2><div class="pplist" id="ppList"></div><p class="hint">প্রত্যেক চিটে নাম আর পয়েন্ট লিখে ভাঁজ করো। <span id="ppNeed"></span></p></div>
-    <div class="cta"><button class="go gold big" id="ppStart">রাউন্ড শুরু করো</button></div>
-  </div>
-  <div id="ppB" hidden>
-    <div class="panel ppcourt"><h2 id="ppRoundT"></h2><p class="hint">সবাই চিট তুলেছে? এবার বড় পদের জন হুকুম দিক — "পুলিশ, চোর ধরো!"</p>
-      <div class="pptimer" id="ppTimerBox"><b id="ppT"></b><small>পুলিশের সময়</small></div>
-      <button class="ghost" id="ppTimerBtn" style="width:100%">টাইমার শুরু করো</button></div>
-    <div class="cta"><button class="go gold big" id="ppDone">ধরা শেষ — ফলাফল লেখো</button></div>
-  </div>
-  <div id="ppC" hidden>
-    <div class="panel"><h2>কে কোন চিট পেয়েছিল?</h2><p class="hint" style="margin:0 0 10px">প্রত্যেক চিটের পাশে খেলোয়াড় বেছে দাও। পুলিশ যাদের ধরেছে, তাদের "ধরা পড়েছে" দাও।</p><div class="ppentry" id="ppEntry"></div><p class="oerr" id="ppErr"></p></div>
-    <div class="cta"><button class="go gold big" id="ppSave">হিসাব করো</button></div>
-  </div>
-  <div id="ppD" hidden>
-    <div class="res" id="ppRes"></div>
-    <div class="panel khata"><div class="meta"><h2>হিসাবের খাতা</h2><span class="hint" id="ppRN"></span></div><table class="score" id="ppScore"></table></div>
-    <div class="cta" style="display:flex;gap:10px"><button class="ghost" id="ppFinish" style="flex:1">খেলা শেষ</button><button class="gold" id="ppNext" style="flex:1">পরের রাউন্ড</button></div>
-  </div>
-</section>
 
 <section class="scr" id="s-online">
   <div class="ribbon"><span>অনলাইন খেলা</span></div>
@@ -544,7 +520,7 @@ body.hasbar main{padding-bottom:96px}
   <div class="res" id="res"></div>
   <div class="panel"><h2>এই রাউন্ডের চিট</h2><table class="rtab" id="rtab"></table></div>
   <div class="panel" id="vpanel" hidden><h2>গোপন ভোটের ফলাফল</h2><div class="vlist" id="vlist"></div><p class="hint">চোর বা ডাকাতকে ঠিক ভোট দিলে +২০০ বোনাস</p></div>
-  <div class="panel khata"><div class="meta"><h2>হিসাবের খাতা</h2><span class="hint" id="roundN"></span></div><table class="score" id="score"></table></div>
+  <div class="panel khata"><div class="meta"><h2>হিসাবের খাতা</h2><span class="hint" id="roundN"></span></div><div class="sheetwrap"><table class="sheet" id="score"></table></div><p class="hint sheetnote">মোট পয়েন্ট দেখা যাবে খেলা শেষে।</p></div>
   <div style="display:flex;gap:10px"><button class="ghost" id="toSetup" style="flex:1">সেটিং</button><button class="gold" id="again" style="flex:1">পরের রাউন্ড</button></div>
   <button class="finish" id="finish1">খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং</button>
   <p class="hint owait" id="r-wait" hidden>হোস্ট পরের রাউন্ড শুরু করবে…</p>
@@ -572,7 +548,7 @@ body.hasbar main{padding-bottom:96px}
   <div class="champ"><p>নতুন রাজা</p><div class="podium" id="podium"></div></div>
   <p class="hint" id="f-sub" style="text-align:center;margin:-4px 0 12px"></p>
   <div class="awards" id="awards"></div>
-  <div class="panel khata"><h2>খাতার চূড়ান্ত হিসাব</h2><table class="score" id="f-score"></table></div>
+  <div class="panel khata"><h2>খাতার চূড়ান্ত হিসাব</h2><div class="sheetwrap"><table class="sheet" id="f-score"></table></div></div>
   <button class="go gold" id="newGame">নতুন খেলা শুরু করো</button>
   <p class="hint owait" id="f-wait" hidden>হোস্ট নতুন খেলা শুরু করতে পারবে।</p>
   <button class="ghost" id="f-leave" hidden style="width:100%;margin-top:10px">রুম ছেড়ে দাও</button>
@@ -682,6 +658,24 @@ button:disabled{opacity:.55;filter:saturate(.5)}
 .lob .rcode{color:#8d1428;text-shadow:0 3px 0 #f2c230}
 .award{box-shadow:0 0 0 2px #d4a52a,0 5px 0 #2a0508}
 .score tr{background:transparent}
+.sheetwrap{overflow-x:auto;margin:6px -8px 0 -10px;padding:0 8px 6px 0;-webkit-overflow-scrolling:touch}
+table.sheet{border-collapse:collapse;min-width:100%;font-family:"Galada","Hind Siliguri",sans-serif;color:#1b2a7a}
+.sheet th,.sheet td{height:34px;padding:0 9px;text-align:center;white-space:nowrap;border-left:1.5px solid rgba(27,42,122,.22);font-weight:400}
+.sheet th:first-child,.sheet td:first-child{border-left:0;text-align:left;position:sticky;left:0;z-index:1;background:#fffef6;color:#b3122d;font-size:15px;padding-left:2px}
+.sheet thead th{height:auto;padding:2px 9px 6px;vertical-align:bottom;border-bottom:2px solid #1b2a7a}
+.sheet thead th .face{width:30px;height:30px;font-size:13px;display:grid;margin:0 auto 3px}
+.sheet thead th span{display:block;font-size:16px;max-width:84px;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.sheet tbody td{font-size:21px}
+.sheet tbody tr:nth-child(odd) td:not(:first-child){transform:rotate(-1deg)}
+.sheet td.zero{color:#8a93bd}
+.sheet tr.new td{clip-path:inset(0 100% 0 0);animation:write .55s var(--d,0s) steps(8) forwards}
+.sheet tr.new td:first-child{animation-delay:0s}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.sheet tr.tot td{border-top:3px double #1b2a7a;font-size:25px;color:#b3122d;height:44px}
+.sheet tr.tot td:first-child{font-size:18px}
+.sheet td.win{position:relative}
+.sheet td.win::after{content:"";position:absolute;inset:4px 1px;border:2.5px solid #b3122d;border-radius:50% 44% 56% 47%;transform:rotate(-5deg)}
+.sheetnote{margin:8px 0 0;font-size:13px}
 /* khata (exercise-book score sheet) */
 .panel.khata{background:#fffef6;background-image:linear-gradient(90deg,transparent 30px,rgba(224,90,108,.55) 30px,rgba(224,90,108,.55) 32px,transparent 32px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(90,130,210,.28) 33px 34px);border-color:#c9b27a;padding-left:40px}
 .panel.khata h2{font-family:"Galada","Baloo Da 2",sans-serif;font-weight:400;font-size:28px;color:#1b2a7a}
@@ -748,25 +742,6 @@ button:disabled{opacity:.55;filter:saturate(.5)}
 .claimbox b{display:block;margin-bottom:8px;font:700 15px "Hind Siliguri",sans-serif;color:#f6d9a8}
 .claimbox .chip{background:#fffaf0;color:#5c0b19;border-color:#d9b56a}.claimbox .chip[aria-pressed=true]{background:#f2c230;border-color:#f2c230;color:#3a2300}
 .ff .clmt{font:700 12px "Hind Siliguri",sans-serif;color:#8a5f00}
-/* paper mode */
-.mbtn.paper{min-height:70px;font-size:21px;background:linear-gradient(#fffef6,#efe4c8);color:#1b2a7a;box-shadow:0 6px 0 #a89260,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 #fff}
-.mbtn.paper .mi{background:#e8dcc0}
-.ppnames{display:flex;flex-wrap:wrap;gap:8px}
-.ppnames span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:#fff;border:2px solid #ecd6a4;font-weight:600}
-.ppnames .face{width:28px;height:28px;font-size:12px}
-.pplist{display:grid;gap:2px}
-.pprow{display:flex;align-items:center;gap:10px;height:34px;font-family:"Galada","Hind Siliguri",sans-serif;color:#1b2a7a;font-size:19px}
-.pprow svg{width:26px;height:26px;flex:none}.pprow b{flex:1;font-weight:400}.pprow em{font-style:normal;font-size:21px}.pprow small{font:600 11px "Hind Siliguri",sans-serif;color:#b3122d;border:1.5px solid #b3122d;border-radius:9px;padding:0 6px}
-.pptimer{margin:14px auto;width:180px;height:180px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#fff8e6,#f2deb4);box-shadow:0 0 0 6px #d4a52a,0 0 0 9px #5c0b19,0 8px 0 9px #2a0508}
-.pptimer b{font:800 46px/1 "Baloo Da 2",sans-serif;color:#6b0e1e}.pptimer small{color:#7b5c44}
-.pptimer.hurry b{color:#e63946;animation:pulse .5s infinite}
-.ppcourt{text-align:center}
-.ppentry{display:grid;gap:10px}
-.ppe{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid #ecd6a4}
-.ppe svg{width:34px;height:34px;grid-row:span 2}.ppe .rn{font:800 16px "Baloo Da 2",sans-serif;color:#6b0e1e}
-.ppe select{width:100%;font:600 16px "Hind Siliguri",sans-serif;min-height:42px;border-radius:10px;border:2px solid #e0bd70;background:#fffdf6;color:#2b140a;padding:4px 8px}
-.ppe label{grid-column:2;display:flex;align-items:center;gap:8px;font-weight:700;color:#b3122d}
-.ppe input[type=checkbox]{width:22px;height:22px;accent-color:#b3122d}
 </style>
 <script src="mqtt.min.js"></script>
 <script>
@@ -822,9 +797,9 @@ const faceOf=(pic,name,idx,cls)=>pic?`<img class="face ${cls||''}" src="${pic}" 
 const faceByName=(n,cls)=>{const i=names().indexOf(n);return faceOf(i<0?null:st.pics[i],n,i<0?[...n].length:i,cls)};
 const gFace=(i,cls)=>faceOf(G.pics[i],G.ps[i],i,cls);
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#2a1a00"/><circle cx="12" cy="13" r="3.5" fill="#e8b923"/></svg>';
-let score={},rounds=0,lastGain={},G=null,stats={};
-try{const s=JSON.parse(localStorage.getItem('rmcp-bn-score')||'null');if(s){score=s.score||{};rounds=s.rounds||0;stats=s.stats||{}}}catch(e){}
-const saveScore=()=>{try{localStorage.setItem('rmcp-bn-score',JSON.stringify({score,rounds,stats}))}catch(e){}};
+let score={},rounds=0,lastGain={},G=null,stats={},hist=[];
+try{const s=JSON.parse(localStorage.getItem('rmcp-bn-score')||'null');if(s){score=s.score||{};rounds=s.rounds||0;stats=s.stats||{};hist=Array.isArray(s.hist)?s.hist.filter(h=>h&&typeof h==='object'):[]}}catch(e){}
+const saveScore=()=>{try{localStorage.setItem('rmcp-bn-score',JSON.stringify({score,rounds,stats,hist}))}catch(e){}};
 
 /* ---------- sound (synthesised, no files) ---------- */
 let AC=null;
@@ -864,7 +839,7 @@ function fireworks(n){for(let k=0;k<n;k++)later(()=>{const x=innerWidth*(.2+Math
 /* ---------- ripple ---------- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('file')||b.classList.contains('avb')||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
 
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-court'&&id!=='s-paper'){try{endBlackout(false)}catch(e){}}try{setBar(id)}catch(e){}try{setHud(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-court'){try{endBlackout(false)}catch(e){}}try{setBar(id)}catch(e){}try{setHud(id)}catch(e){}window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 const CUC=['#0f766e','#9d174d','#7c3aed','#b45309','#1d4ed8','#be123c','#15803d','#a16207','#0369a1','#6d28d9'];
 const MAXP=20,MAXC=10;
 const RK=Object.fromEntries(ROLES.map(r=>[r.k,r]));
@@ -978,7 +953,16 @@ function flipRank(tb,prevOrder,prev,cur){cur=cur||score;
   rows.forEach((tr,i)=>{const n=tr.dataset.n,pi=prevOrder.indexOf(n);tr.style.transition='none';tr.style.transform=`translateY(${pi<0?0:(pi-i)*h}px)`;if(pi>i)tr.style.zIndex=2;tr.querySelector('.tot').textContent=bn(prev[n]||0)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>rows.forEach((tr,i)=>{tr.style.transition=`transform 1s cubic-bezier(.2,.9,.2,1) ${.7+i*.04}s`;tr.style.transform='';const n=tr.dataset.n;later(()=>countUp(tr.querySelector('.tot'),prev[n]||0,cur[n]||0,900),700)})));
 }
-function drawLive(){const has=rounds>0;$('live').style.display=has?'':'none';if(has){$('liveScore').innerHTML=rankHTML();$('liveN').textContent=bn(rounds)+' রাউন্ড খেলা হয়েছে'}}
+
+/* ---------- score sheet: names across, one row per round; totals only at the end ---------- */
+function sheetHTML(cols,H,opt){opt=opt||{};if(!H.length||!cols.length)return '<tbody><tr><td>এখনও কোনো রাউন্ড খেলা হয়নি</td></tr></tbody>';
+  const head='<thead><tr><th></th>'+cols.map(c=>`<th>${c.face}<span>${esc(c.name)}</span></th>`).join('')+'</tr></thead>';
+  const body=H.map((h,ri)=>{const nw=opt.newLast&&ri===H.length-1;return `<tr class="${nw?'new':''}"><td>রাউন্ড ${bn(ri+1)}</td>${cols.map((c,ci)=>{const v=h[c.k];return `<td class="${!v?'zero':''}" style="--d:${(.25+ci*.16).toFixed(2)}s">${v==null?'—':bn(v)}</td>`}).join('')}</tr>`}).join('');
+  let tot='';if(opt.total){const sums=cols.map(c=>H.reduce((a,h)=>a+(+h[c.k]||0),0)),mx=Math.max(...sums);tot=`<tr class="tot"><td>মোট</td>${sums.map(v=>`<td class="${v===mx&&mx>0?'win':''}">${bn(v)}</td>`).join('')}</tr>`}
+  return head+'<tbody>'+body+tot+'</tbody>'}
+function offCols(){const seen=[];names().concat(hist.flatMap(h=>Object.keys(h))).forEach(n=>{if(!seen.includes(n)&&hist.some(h=>n in h))seen.push(n)});return seen.map(n=>({k:n,name:n,face:faceByName(n)}))}
+function scrollSheet(id){const w=$(id)&&$(id).parentElement;if(w)w.scrollLeft=0}
+function drawLive(){const has=rounds>0;$('live').style.display=has?'':'none';if(has){$('liveScore').innerHTML=sheetHTML(offCols(),hist);$('liveN').textContent=bn(rounds)+' রাউন্ড খেলা হয়েছে'}}
 
 
 /* ---------- match settings, timer, awards (both modes) ---------- */
@@ -1198,7 +1182,7 @@ function settle(){
     else g=r.p;
     if(r.police)addStat(stats,p,'pc',G.picks.filter(j=>G.roles[j].crim).length);else if(r.crim){if(!G.picks.includes(i))addStat(stats,p,'esc',1)}else addStat(stats,p,'luck',r.p);
     G.round[p]=g;if(g){score[p]=(score[p]||0)+g;lastGain[p]=g}});
-  saveScore();
+  hist.push({...G.round});saveScore();
 }
 $('c-done').onclick=()=>{
   clearT();stopTimer();settle();
@@ -1210,10 +1194,10 @@ $('c-done').onclick=()=>{
   $('rtab').innerHTML=G.ps.map((p,i)=>{const ro=G.roles[i];return `<tr style="--i:${i}"><td><span class="rn"><span class="sface">${gFace(i)}<span class="ricon">${ico(ro.k)}</span></span><span>${esc(p)} <span class="hint" style="margin:0">· ${ro.n}${ro.hide?' (লুকানো)':''}</span></span></span></td><td class="g" data-g="${G.round[p]}">০</td></tr>`}).join('');
   show('s-res');
   document.querySelectorAll('#rtab .g').forEach((td,i)=>{const g=+td.dataset.g;later(()=>{if(g){td.textContent='+০';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);td.textContent='+'+bn(Math.round(g*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};RM?td.textContent='+'+bn(g):requestAnimationFrame(step)}},RM?0:400+i*60)});
-  $('score').innerHTML=rankHTML(G.ps,lastGain,G.prevOrder);$('roundN').textContent=lenLabel(st,rounds);$('vpanel').hidden=true;
+  $('score').innerHTML=sheetHTML(offCols(),hist,{newLast:true});$('roundN').textContent=lenLabel(st,rounds);$('vpanel').hidden=true;
   const over=matchOver(st,rounds,score);$('again').hidden=over;$('finish1').hidden=false;$('finish1').className=over?'go gold':'finish';$('finish1').textContent=over?'ম্যাচ শেষ! চূড়ান্ত ফলাফল দেখো':'খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';
   if(over)r.insertAdjacentHTML('beforeend','<div style="margin-top:8px;font-weight:700">ম্যাচ শেষ!</div>');
-  if(!RM)flipRank($('score'),G.prevOrder,G.prev);
+
 };
 
 /* ---------- final ---------- */
@@ -1223,7 +1207,7 @@ function finishGame(){
   const col=(p,cls,place)=>p==null?'<div></div>':`<div class="pcol ${cls}">${place===1?'<svg class="pcrown" viewBox="0 0 64 64" aria-hidden="true">'+ICON.raja+'</svg>':''}${faceByName(p)}<div class="pn">${esc(p)}</div><div class="pp">${bn(score[p])} পয়েন্ট</div><div class="blk">${bn(place)}</div></div>`;
   $('podium').innerHTML=rounds?col(order[1],'p2',2)+col(order[0],'p1',1)+col(order[2],'p3',3):'<p style="grid-column:1/-1;padding:20px 0">কোনো রাউন্ড খেলা হয়নি</p>';
   $('f-sub').textContent=rounds?`মোট ${bn(rounds)} রাউন্ড${winners.length>1?' · '+winners.join(' ও ')+' — সমান সমান!':''}`:'';
-  $('f-score').innerHTML=rankHTML();
+  $('f-score').innerHTML=sheetHTML(offCols(),hist,{total:true});
   $('awards').innerHTML=rounds?awardsHTML(Object.keys(score).map(n=>({name:n,face:faceByName(n),...(stats[n]||{})}))):'';
   show('s-final');
   if(rounds){later(sfx.drum.bind(null,12),100);later(sfx.fanfare,1700);later(()=>fireworks(5),1900);later(confetti,1800)}
@@ -1232,7 +1216,7 @@ $('start').onclick=()=>{if(needChits(st.players.length)>0){toast('আগে ব�
 $('again').onclick=()=>{if(ON.active){if(ON.isHost)hostShakeStart();return}openShake(startRound)};
 $('toSetup').onclick=()=>{if(ON.active){leaveRoom(false);return}clearT();drawLive();show('s-setup')};
 $('finish1').onclick=()=>{if(ON.active){if(ON.isHost)hostFinish();return}finishGame()};$('finish2').onclick=finishGame;
-$('newGame').onclick=()=>{if(ON.active){if(ON.isHost)hostNewGame();return}clearT();score={};rounds=0;lastGain={};G=null;st.pics=[];stats={};save();saveScore();drawLive();drawPlayers();show('s-setup')};
+$('newGame').onclick=()=>{if(ON.active){if(ON.isHost)hostNewGame();return}clearT();score={};rounds=0;lastGain={};G=null;st.pics=[];stats={};hist=[];save();saveScore();drawLive();drawPlayers();show('s-setup')};
 
 /* ---------- header dust ---------- */
 if(!RM){const h=$('hero');for(let i=0;i<14;i++){const d=document.createElement('span');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(4+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';h.appendChild(d)}}
@@ -1337,6 +1321,7 @@ function onSnap(s){
   if(ON.snap&&!ON.isHost&&typeof s.v==='number'&&s.host===ON.snap.host&&s.v<=ON.snap.v)return;
   $('lostv').hidden=true;
   if(Array.isArray(s.cr))regRoles(s.cr.slice(0,10).map((c,i)=>cuRole(c||{},i)));
+  s.hist=Array.isArray(s.hist)?s.hist.slice(-60).map(h=>{const o={};if(h&&typeof h==='object')Object.keys(h).forEach(k=>{const id=cleanId(k);if(id)o[id]=Math.round(+h[k]||0)});return o}):[];
   s.players=s.players.slice(0,20).map(x=>({id:cleanId(x&&x.id)||'x',name:cleanName(x&&x.name)||'?',off:!!(x&&x.off)}));
   if(!ON.isHost&&s.hostPub&&JSON.stringify(s.hostPub)!==ON.hostPubStr){ON.hostPubStr=JSON.stringify(s.hostPub);derive(ON.keys.kp.privateKey,s.hostPub).then(k=>{ON.hostKey=k;useRole()}).catch(()=>{})}
   const prev=ON.snap;ON.snap=s;
@@ -1460,6 +1445,7 @@ function onCatch(e){const b=e.target.closest('.file');const s=ON.snap;if(!b||!s|
     send({t:'vote',target:t});drawCountOn(s);return}
   if(ON.lockCatch||c.picks.length>=c.K||b.classList.contains('flipped'))return;
   ON.lockCatch=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}send({t:'catch',target:t});later(()=>{if(ON.lockCatch&&ON.snap&&ON.snap.court&&ON.snap.court.picks.length===ON.cpicks)ON.lockCatch=false},4000)}
+function onCols(s){return s.players.map(x=>({k:x.id,name:nameOf(x.id)+(x.id===ON.me.id?' (তুমি)':''),face:faceOn(x.id)}))}
 function rankOn(s,gain,prevOrder){const order=s.players.map(x=>x.id).sort((a,b)=>(s.scores[b]||0)-(s.scores[a]||0));let rank=0,prev=null;
   return order.map((id,i)=>{const v=s.scores[id]||0;if(v!==prev){rank=i+1;prev=v}const g=gain&&gain[id]?`<span class="up">+${bn(gain[id])}</span>`:'';const pi=prevOrder?prevOrder.indexOf(id):-1,ar=prevOrder&&pi>i?`<span class="arrow">▲${bn(pi-i)}</span>`:'';
     return `<tr class="r${rank}" data-n="${esc(id)}"><td class="pos"><span>${bn(rank)}</span></td><td><span class="who2">${faceOn(id)}<span>${esc(nameOf(id))}${meTag(id)}${g}${ar}</span></span></td><td class="tot">${bn(v)}</td></tr>`}).join('')}
@@ -1470,21 +1456,21 @@ function onResEnter(s){
   else if(caught===0){r.className='res lose';r.innerHTML=`${feet}<h2>${c.K>1?'অপরাধীরা':'চোর'} পালিয়েছে!</h2><div>পুলিশ ${esc(pn)} একজনকেও ধরতে পারেনি।</div>`;later(sfx.sad,250)}
   else{r.className='res';r.innerHTML=`${feet}<h2>${bn(caught)} জন ধরা পড়েছে</h2><div>বাকি ${bn(c.K-caught)} জন পালিয়েছে পুলিশের পয়েন্ট নিয়ে!</div>`;later(sfx.sparkle,250)}
   $('rtab').innerHTML=s.players.map((x,i)=>{const ro=RK[R.roles[x.id]]||RK.proja;const g=R.gain[x.id]||0;return `<tr style="--i:${i}"><td><span class="rn"><span class="sface">${faceOn(x.id)}<span class="ricon">${ico(ro.k)}</span></span><span>${esc(x.name)}${meTag(x.id)} <span class="hint" style="margin:0">· ${ro.n}${ro.hide?' (লুকানো)':''}${R.claims&&R.claims[x.id]&&RK[R.claims[x.id]]?` · দাবি: ${RK[R.claims[x.id]].n}`:''}${R.bluff&&R.bluff[x.id]?' · ধোঁকা +১৫০':''}</span></span></span></td><td class="g">${g?'+'+bn(g):'০'}</td></tr>`}).join('');
-  $('score').innerHTML=rankOn(s,R.gain,R.prevOrder);$('roundN').textContent=lenLabel(s.cfg,s.rounds);
+  $('score').innerHTML=sheetHTML(onCols(s),s.hist||[],{newLast:true});$('roundN').textContent=lenLabel(s.cfg,s.rounds);
   const over=matchOver(s.cfg,s.rounds,s.scores);
   $('again').hidden=!ON.isHost||over;$('finish1').hidden=!ON.isHost;$('finish1').className=over?'go gold':'finish';$('finish1').textContent=over?'ম্যাচ শেষ! চূড়ান্ত ফলাফল দেখাও':'খেলা শেষ করো — চূড়ান্ত র‍্যাঙ্কিং';
   $('r-wait').hidden=ON.isHost;$('r-wait').textContent=over?'ম্যাচ শেষ! হোস্ট চূড়ান্ত ফলাফল দেখাবে…':'হোস্ট পরের রাউন্ড শুরু করবে…';
   if(over)r.insertAdjacentHTML('beforeend','<div style="margin-top:8px;font-weight:700">ম্যাচ শেষ!</div>');
   const V=R.votes||{},vids=Object.keys(V);$('vpanel').hidden=!vids.length;
   $('vlist').innerHTML=vids.map(v=>{const t=V[v],ok=!!(RK[R.roles[t]]||{}).crim;return `<div class="vrow">${faceOn(v)}<span class="arw">→</span>${faceOn(t)}<b>${esc(nameOf(v))}${meTag(v)} ভোট দিয়েছে ${esc(nameOf(t))}-কে</b><span class="${ok?'ok':'no'}">${ok?'+২০০':'✗'}</span></div>`}).join('');$('toSetup').textContent='রুম ছেড়ে দাও';$('mychip').hidden=true;
-  show('s-res');if(!RM)flipRank($('score'),R.prevOrder||[],R.prev||{},s.scores);
+  show('s-res');
 }
 function onFinalEnter(s){
   clearT();const order=s.players.map(x=>x.id).sort((a,b)=>(s.scores[b]||0)-(s.scores[a]||0)),top=order.length?s.scores[order[0]]||0:0,winners=order.filter(id=>(s.scores[id]||0)===top);
   const col=(id,cls,place)=>id==null?'<div></div>':`<div class="pcol ${cls}">${place===1?'<svg class="pcrown" viewBox="0 0 64 64" aria-hidden="true">'+ICON.raja+'</svg>':''}${faceOn(id)}<div class="pn">${esc(nameOf(id))}</div><div class="pp">${bn(s.scores[id]||0)} পয়েন্ট</div><div class="blk">${bn(place)}</div></div>`;
   $('podium').innerHTML=s.rounds?col(order[1],'p2',2)+col(order[0],'p1',1)+col(order[2],'p3',3):'<p style="grid-column:1/-1;padding:20px 0">কোনো রাউন্ড খেলা হয়নি</p>';
   $('f-sub').textContent=s.rounds?`মোট ${bn(s.rounds)} রাউন্ড${winners.length>1?' · '+winners.map(nameOf).join(' ও ')+' — সমান সমান!':''}`:'';
-  $('f-score').innerHTML=rankOn(s);
+  $('f-score').innerHTML=sheetHTML(onCols(s),s.hist||[],{total:true});
   $('awards').innerHTML=s.rounds?awardsHTML(s.players.map(x=>({name:nameOf(x.id),face:faceOn(x.id),...((s.stats||{})[x.id]||{})}))):'';
   $('newGame').hidden=!ON.isHost;$('f-wait').hidden=ON.isHost;$('f-leave').hidden=false;
   show('s-final');if(s.rounds){later(sfx.drum.bind(null,12),100);later(sfx.fanfare,1700);later(()=>fireworks(5),1900);later(confetti,1800)}
@@ -1527,8 +1513,8 @@ $('claimChips').addEventListener('click',e=>{const b=e.target.closest('[data-cla
 
 /* ---- host: owns the hidden truth (who has which chit) ---- */
 let H=null;
-function hostInit(keys){H={kp:keys.kp,players:[{id:ON.me.id,name:ON.me.name}],keys:{},off:{},scores:{[ON.me.id]:0},stats:{},votes:{},claims:{},cfg:{len:st.len,tmr:st.tmr,ls:st.ls},rounds:0,round:0,phase:'lobby',v:0,roles:{},chits:[],deal:null,court:null,res:null,timer:null}}
-function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,cfg:H.cfg,stats:H.stats,cr:H.cr||[],shaking:!!H.shaking,
+function hostInit(keys){H={kp:keys.kp,players:[{id:ON.me.id,name:ON.me.name}],keys:{},off:{},scores:{[ON.me.id]:0},stats:{},hist:[],votes:{},claims:{},cfg:{len:st.len,tmr:st.tmr,ls:st.ls},rounds:0,round:0,phase:'lobby',v:0,roles:{},chits:[],deal:null,court:null,res:null,timer:null}}
+function publishSnap(){if(!H)return;const s={v:++H.v,host:ON.me.id,hostPub:ON.keys.pub,phase:H.phase,round:H.round,rounds:H.rounds,cfg:H.cfg,stats:H.stats,hist:H.hist||[],cr:H.cr||[],shaking:!!H.shaking,
   players:H.players.map(x=>({id:x.id,name:x.name,off:!!H.off[x.id]})),scores:H.scores,deal:H.deal,court:H.court,res:H.res};
   pub('s',s,true);onSnap(JSON.parse(JSON.stringify(s)))}
 function hostMsg(m){if(!H||!m)return;const id=cleanId(m.id);if(!id)return;
@@ -1582,9 +1568,9 @@ function hostSettle(){const c=H.court,ids=H.players.map(x=>x.id);const prevOrder
     const vt=H.votes[id];if(vt&&RK[H.roles[vt]]&&RK[H.roles[vt]].crim){g+=200;addStat(H.stats,id,'vr',1)}
     if(r.crim&&H.claims[id]&&!caughtIds.includes(id)){g+=150;bluff[id]=150;addStat(H.stats,id,'bl',1)}
     gain[id]=g;H.scores[id]=(H.scores[id]||0)+g});
-  clearTimeout(H.timer);H.rounds++;H.res={roles:{...H.roles},gain,caught:caughtIds.length,prevOrder,prev,votes:{...H.votes},claims:{...H.claims},bluff};H.phase='res';publishSnap()}
+  clearTimeout(H.timer);(H.hist=H.hist||[]).push({...gain});H.rounds++;H.res={roles:{...H.roles},gain,caught:caughtIds.length,prevOrder,prev,votes:{...H.votes},claims:{...H.claims},bluff};H.phase='res';publishSnap()}
 function hostFinish(){if(!H||H.phase!=='res')return;H.phase='final';publishSnap()}
-function hostNewGame(){if(!H)return;H.players.forEach(x=>H.scores[x.id]=0);H.stats={};H.cfg={len:st.len,tmr:st.tmr,ls:st.ls};H.rounds=0;H.deal=H.court=H.res=null;H.roles={};H.phase='lobby';publishSnap()}
+function hostNewGame(){if(!H)return;H.players.forEach(x=>H.scores[x.id]=0);H.stats={};H.hist=[];H.cfg={len:st.len,tmr:st.tmr,ls:st.ls};H.rounds=0;H.deal=H.court=H.res=null;H.roles={};H.phase='lobby';publishSnap()}
 
 /* ---- online UI wiring ---- */
 
@@ -1620,7 +1606,7 @@ setTimeout(function(){let r='';try{r=(new URLSearchParams(location.search).get('
 
 
 /* ---- game shell: menu, HUD, windows, back ---- */
-const TITLES={'s-menu':'','s-paper':'আসল কাগজে','s-setup':'এক ফোনে খেলা','s-online':'অনলাইন','s-lobby':'অনলাইন রুম','s-deal':'চিট তোলা','s-court':'রাজদরবার','s-res':'ফলাফল','s-final':'চূড়ান্ত ফলাফল'};
+const TITLES={'s-menu':'','s-setup':'এক ফোনে খেলা','s-online':'অনলাইন','s-lobby':'অনলাইন রুম','s-deal':'চিট তোলা','s-court':'রাজদরবার','s-res':'ফলাফল','s-final':'চূড়ান্ত ফলাফল'};
 function setHud(id){document.body.dataset.scr=id;$('hudTitle').textContent=TITLES[id]||'';const pl=$('hudPill');let t='';
   if(ON.active&&ON.room)t='রুম '+ON.room;else if(id==='s-deal'||id==='s-court'||id==='s-res'){const r=id==='s-res'?rounds:rounds+1;t=st.len[0]==='r'?`রাউন্ড ${bn(r)}/${bn(lenN(st))}`:`রাউন্ড ${bn(r)}`}
   pl.textContent=t;pl.hidden=!t}
@@ -1639,7 +1625,7 @@ function goBack(){
   if(SH){closeShake();return true}
   const cur=(document.querySelector('.scr.on')||{}).id;
   if(cur==='s-menu')return false;
-  if(cur==='s-setup'||cur==='s-online'||cur==='s-paper'){ppTimerStop();endBlackout(false);show('s-menu');return true}
+  if(cur==='s-setup'||cur==='s-online'){endBlackout(false);show('s-menu');return true}
   const now=Date.now();
   if(ON.active){if(now-backT<2500){leaveRoom(false);return true}backT=now;toast('রুম ছাড়তে আবার পেছনে চাপো');return true}
   if(cur==='s-final'||cur==='s-res'){clearT();stopTimer();drawLive();show('s-setup');return true}
@@ -1647,44 +1633,7 @@ function goBack(){
   backT=now;toast('রাউন্ড বাতিল করতে আবার পেছনে চাপো');return true}
 $('backBtn').onclick=()=>{sfx.tap();goBack()};
 
-/* ---- real-paper mode: your own chits, the app keeps the khata ---- */
-let PP={tm:null};
-function ppShow(part){['ppA','ppB','ppC','ppD'].forEach(x=>$(x).hidden=x!==part);window.scrollTo({top:0})}
-function ppSetup(){const ps=names(),n=ps.length,need=needChits(n);regRoles(customRoles());
-  $('ppCount').textContent=`${bn(n)} জন`;$('ppNames').innerHTML=ps.map((p,i)=>`<span>${faceOf(st.pics[i],p,i)}${esc(p)}</span>`).join('');
-  $('ppList').innerHTML=rolesFor(n).map(r=>`<div class="pprow">${ico(r.k)}<b>${r.n}</b>${r.hide?'<small>লুকানো</small>':''}<em>${r.crim?'০০০':bn(r.p)}</em></div>`).join('');
-  $('ppNeed').textContent=need?` আরও ${bn(need)}টা চিট লাগবে — "চিট" থেকে বানাও।`:'';$('ppStart').disabled=need>0;ppShow('ppA');show('s-paper')}
-function ppTimerStop(){clearInterval(PP.tm);PP.tm=null}
-function ppRound(){ppTimerStop();endBlackout(false);const T=st.tmr||90;$('ppRoundT').textContent=`রাউন্ড ${bn(rounds+1)}`+(st.len[0]==='r'?` / ${bn(lenN(st))}`:'');
-  $('ppT').textContent=bn(Math.floor(T/60))+':'+bn(String(T%60).padStart(2,'0'));$('ppTimerBox').className='pptimer';$('ppTimerBtn').hidden=false;ppShow('ppB')}
-$('ppTimerBtn').onclick=()=>{sfx.stamp();$('ppTimerBtn').hidden=true;const T=st.tmr||90,end=Date.now()+T*1000;let last=-1;planBlackout(0);
-  PP.tm=setInterval(()=>{const sec=Math.max(0,Math.ceil((end-Date.now())/1000));if(sec!==last){last=sec;if(sec<=10&&sec>0)tone(sec<=3?1250:900,0,.07,'square',.05)}
-    $('ppT').textContent=sec>0?bn(Math.floor(sec/60))+':'+bn(String(sec%60).padStart(2,'0')):'শেষ!';$('ppTimerBox').classList.toggle('hurry',sec<=10&&sec>0);
-    if(sec<=0){ppTimerStop();sfx.stamp();toast('সময় শেষ! পুলিশ, এখনই বলো কে চোর!')}},200)};
-$('ppDone').onclick=()=>{sfx.tap();clearT();ppTimerStop();endBlackout(false);const ps=names(),roles=rolesFor(ps.length);
-  $('ppEntry').innerHTML=roles.map((r,i)=>`<div class="ppe">${ico(r.k)}<span class="rn">${r.n} · ${r.crim?'০০০':bn(r.p)}</span><select data-pr="${i}" aria-label="${r.n} কে পেয়েছিল"><option value="">কে পেয়েছিল?</option>${ps.map((p,j)=>`<option value="${j}">${esc(p)}</option>`).join('')}</select>${r.crim?`<label><input type="checkbox" data-pc="${i}"> ধরা পড়েছে</label>`:''}</div>`).join('');
-  $('ppErr').textContent='';ppShow('ppC')};
-$('ppEntry').addEventListener('change',e=>{if(e.target.dataset.pr==null)return;const v=e.target.value;if(!v)return;document.querySelectorAll('#ppEntry select').forEach(x=>{if(x!==e.target&&x.value===v)x.value=''})});
-$('ppSave').onclick=()=>{const ps=names(),roles=rolesFor(ps.length),sel=[...document.querySelectorAll('#ppEntry select')].map(x=>x.value);
-  if(sel.some(v=>v==='')){$('ppErr').textContent='সব চিটের পাশে খেলোয়াড় বেছে দাও।';return}
-  if(new Set(sel).size!==sel.length){$('ppErr').textContent='একজন খেলোয়াড় দুটো চিট পেতে পারে না।';return}
-  const caught=new Set([...document.querySelectorAll('#ppEntry input[data-pc]:checked')].map(x=>+x.dataset.pc)),K=roles.filter(r=>r.crim).length;
-  if(caught.size>K){$('ppErr').textContent='পুলিশ এতজনকে ধরতে পারে না।';return}
-  sfx.stamp();const prevOrder=sortedNames(ps),prev={...score},share=shareOf(K);ps.forEach(p=>{if(!(p in score))score[p]=0});rounds++;lastGain={};
-  roles.forEach((r,i)=>{const p=ps[+sel[i]];let g=0;if(r.police){g=share*caught.size;addStat(stats,p,'pc',caught.size)}else if(r.crim){if(!caught.has(i)){g=share;addStat(stats,p,'esc',1)}}else{g=r.p;addStat(stats,p,'luck',r.p)}
-    score[p]=(score[p]||0)+g;if(g)lastGain[p]=g});
-  saveScore();const over=matchOver(st,rounds,score),rs=$('ppRes');
-  rs.className=caught.size===K?'res':caught.size?'res':'res lose';rs.innerHTML=`<h2>${caught.size===K?'সব অপরাধী ধরা পড়েছে!':caught.size?bn(caught.size)+' জন ধরা পড়েছে':'চোর পালিয়েছে!'}</h2><div>${over?'ম্যাচ শেষ!':'খাতায় হিসাব লেখা হলো'}</div>`;
-  if(caught.size===K)later(confetti,200);
-  $('ppScore').innerHTML=rankHTML(ps,lastGain,prevOrder);$('ppRN').textContent=lenLabel(st,rounds);
-  $('ppNext').hidden=over;$('ppFinish').className=over?'go gold':'ghost';$('ppFinish').textContent=over?'চূড়ান্ত ফলাফল দেখো':'খেলা শেষ';
-  ppShow('ppD');if(!RM)flipRank($('ppScore'),prevOrder,prev)};
-$('ppStart').onclick=()=>{if(needChits(st.players.length)>0)return;if(rounds>0&&matchOver(st,rounds,score)){finishGame();return}
-  openShake(ppRound,{title:'আসল চিটগুলো ঝাঁকাও!',hint:'হাতে চিট নিয়ে ঝাঁকাও — সাথে ফোনটাও ঝাঁকাও বা বোতাম চাপো'})};
-$('ppNext').onclick=()=>{sfx.tap();if(matchOver(st,rounds,score)){finishGame();return}openShake(ppRound,{title:'আসল চিটগুলো ঝাঁকাও!',hint:'হাতে চিট নিয়ে ঝাঁকাও — সাথে ফোনটাও ঝাঁকাও বা বোতাম চাপো'})};
-$('ppFinish').onclick=()=>{sfx.tap();finishGame()};
-$('ppEdit').onclick=()=>{sfx.tap();drawPlayers();show('s-setup')};
-$('mPaper').onclick=()=>{sfx.tap();ppSetup()};
+
 
 setHud('s-menu');
 
